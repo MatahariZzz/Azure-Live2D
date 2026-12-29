@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" href="app-icon.png">
+  <title>Azure Live2D</title>
+  <link rel="stylesheet" href="style.css">
+<style>#toast,#loading,#interaction-hint{display:none!important}</style></head>
+<body class="mode-window">
+  <!-- Live2D / General Wallpaper Render Layer -->
+  <div id="stage-layer">
+    <canvas id="canvas"></canvas>
+    <div id="scene-flash"></div>
+    <div id="general-stage" class="hidden">
+      <video id="general-video" class="hidden" autoplay loop playsinline></video>
+      <img id="general-image" class="hidden" alt="Wallpaper" />
+    </div>
+  </div>
+
+  <!-- Loading Pill -->
+  <div id="loading" class="hidden" role="status">
+    <div class="spinner"></div>
+    <span id="loading-text">Memuat...</span>
+    <button id="loading-retry" class="mini-btn hidden" type="button" data-i18n="btnRetry">Coba Lagi</button>
+  </div>
+  <div id="toast" class="hidden" role="status"></div>
+  <div id="desk-clock" class="hidden"><span id="clock-time"></span><span id="clock-date"></span></div>
+
+  <!-- Momotalk / Dialogue Subtitle Bubble -->
+  <div id="voice-bubble" class="hidden" aria-live="polite">
+    <div class="voice-header">
+      <span class="voice-dot"></span>
+      <span id="voice-speaker">Nonomi</span>
+      <div class="voice-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <p id="voice-text"></p>
+  </div>
+
+  <!-- Interaction Hint Pill (Window Mode) -->
+  <div id="interaction-hint" class="hidden">
+    <span data-i18n="hintText">Usap kepala untuk headpat • Tarik pipi • Klik tubuh untuk bicara</span>
+  </div>
+
+  <!-- Post-Install / First-Run Modern Welcome Card (Control Window Only) -->
+  <div id="welcome-card" class="hud-chrome hidden">
+    <div class="welcome-top">
+      <div class="welcome-badge">
+        <img src="app-icon.png" alt="Azure Live2D" class="app-brand-img" />
+      </div>
+      <div class="welcome-head">
+        <span id="welcome-eyebrow" class="welcome-eyebrow">AZURE LIVE2D • SIAP DIPAKAI</span>
+        <h3 data-i18n="welcomeTitle">Selamat Datang, Sensei!</h3>
+      </div>
+      <button id="welcome-close-btn" class="welcome-x" type="button" title="Tutup">&times;</button>
+    </div>
+    <ul class="welcome-tips">
+      <li data-i18n-html="welcomeTip1"><strong>Wallpaper Full-Screen:</strong> Pilih karakter &amp; klik <em>Pasang Wallpaper</em> untuk tampilan penuh tanpa tepi hitam.</li>
+      <li data-i18n-html="welcomeTip2"><strong>Jendela Tetap Aktif:</strong> Anda bisa terus mengatur kamera &amp; karakter selagi wallpaper berjalan.</li>
+      <li id="welcome-tip-3" data-i18n-html="welcomeTip3"><strong>Close ke Tray:</strong> Klik tombol <strong>X</strong> kapan saja untuk meminimalkan ke <em>System Tray</em> tanpa mematikan wallpaper.</li>
+    </ul>
+    <div class="welcome-actions">
+      <button id="welcome-gallery-btn" class="pill-btn" type="button" data-i18n="welcomeBtnGallery">Pilih 285 Siswa</button>
+      <button id="welcome-wall-btn" class="pill-btn cta-btn" type="button" data-i18n="btnApplyWallpaper">Pasang Wallpaper</button>
+      <button id="welcome-ok-btn" class="welcome-ok" type="button" data-i18n="welcomeBtnOk">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Floating Top-Left Brand / Status Bar (Hidden in Wallpaper Mode) -->
+  <div id="top-bar" class="hud-chrome">
+    <div class="brand-chip">
+      <div class="halo-badge" aria-hidden="true">
+        <img src="app-icon.png" alt="" class="app-brand-img" />
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <span class="brand-title">AZURE LIVE2D</span>
+          <span id="tester-top-badge" class="tester-badge hidden">TESTER</span>
+        </div>
+        <span id="active-status-label" class="brand-sub">Nonomi • Live2D</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Ganti tema tampilan" title="Ganti tema tampilan"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">LIGHT</span></button>
+      <button id="open-hub-btn" class="pill-btn" type="button" title="Galeri & Mode">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span data-i18n="btnGallery">Galeri Karakter</span>
+      </button>
+
+      <button id="previous-btn" class="pill-btn icon-only" type="button" data-i18n-title="btnPrevious" title="Karakter sebelumnya" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+      </button>
+      <button id="picture-btn" class="pill-btn icon-only" type="button" data-i18n-title="btnPicture" title="Simpan gambar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button id="apply-wallpaper-btn" class="pill-btn cta-btn" type="button" title="Pasang sebagai Wallpaper Desktop">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+        <span data-i18n="btnApplyWallpaper">Pasang Wallpaper</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Right Floating Controls (Hidden in Wallpaper Mode) -->
+  <div id="side-controls" class="hud-chrome">
+    <button id="voice-trigger-btn" class="circle-btn" type="button" data-i18n-title="tipTalk" title="Putar Suara & Bicara">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+    </button>
+    <button id="lines-btn" class="circle-btn" type="button" data-i18n-title="btnLines" title="Daftar Dialog">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.5-3A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg>
+    </button>
+    <button id="replay-intro-btn" class="circle-btn" type="button" data-i18n-title="tipIntro" title="Putar Ulang Intro">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+        <path d="M3 3v5h5"/>
+      </svg>
+    </button>
+    <button id="open-settings-btn" class="circle-btn" type="button" data-i18n-title="tipSettings" title="Pengaturan">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+    <button id="toggle-hud-btn" class="circle-btn" type="button" data-i18n-title="tipHideHud" title="Sembunyikan Tombol">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Reveal HUD Button when HUD is manually hidden in Window Mode -->
+  <button id="reveal-hud-btn" aria-label="Show controls" class="circle-btn hidden" type="button" title="Tampilkan Kontrol">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M12 5v2M12 17v2M5 12h2M17 12h2"/>
+    </svg>
+  </button>
+
+  <!-- Settings Drawer -->
+  <aside id="settings-drawer" class="hidden" role="dialog" aria-labelledby="settings-title">
+    <div class="drawer-header">
+      <div>
+        <h3 id="settings-title" data-i18n="settingsTitle">Pengaturan Engine</h3>
+        <span id="drawer-sub-label" class="drawer-sub">Azure Live2D x64</span>
+      </div>
+      <button id="close-settings-btn" class="icon-close" type="button">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="setting-section theme-section">
+        <div class="section-title" data-i18n="secAppearance">Tampilan antarmuka</div>
+        <div class="field-block">
+          <label data-i18n="lblTheme">Tema warna</label>
+          <div class="seg-group" id="seg-theme" role="group" aria-label="Tema warna">
+            <button type="button" class="seg-btn active" data-val="light">☼ &nbsp;Light</button>
+            <button type="button" class="seg-btn" data-val="dark">◐ &nbsp;Dark</button>
+            <button type="button" class="seg-btn" data-val="auto" data-i18n="optThemeAuto">Ikut Windows</button>
+          </div>
+        </div>
+      </div>
+      <!-- Camera & Position -->
+      <div class="setting-section">
+        <div class="section-title" data-i18n="secCamera">Kamera & Posisi Laptop</div>
+        <div class="slider-row">
+          <div class="slider-label">
+            <span data-i18n="lblZoom">Skala / Zoom</span>
+            <span id="val-zoom">100%</span>
+          </div>
+          <input id="range-zoom" type="range" min="100" max="200" step="2" value="100">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">
+            <span data-i18n="lblOffsetX">Geser Horizontal (X)</span>
+            <span id="val-offset-x">0%</span>
+          </div>
+          <input id="range-offset-x" type="range" min="-50" max="50" step="1" value="0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">
+            <span data-i18n="lblOffsetY">Geser Vertikal (Y)</span>
+            <span id="val-offset-y">0%</span>
+          </div>
+          <input id="range-offset-y" type="range" min="-50" max="50" step="1" value="0">
+        </div>
+        <div class="row-actions">
+          <label class="toggle-chip">
+            <input id="chk-flip-x" type="checkbox">
+            <span data-i18n="lblFlipX">Balik Horizontal</span>
+          </label>
+          <button id="reset-camera-btn" class="mini-btn" type="button" data-i18n="btnResetCam">Reset Kamera</button>
+          <button id="camera-all-btn" class="mini-btn" type="button" data-i18n="btnCamAll">Pakai untuk Semua</button>
+        </div>
+        <div class="setting-hint" data-i18n="camHint">Tersimpan untuk karakter ini saja.</div>
+        <div class="toggle-row" style="margin-top:8px">
+          <span data-i18n="lblSkipIntro">Lewati Animasi Intro (Langsung Idle)</span>
+          <label class="switch"><input id="chk-skip-intro" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span data-i18n="lblParticles">Efek Partikel Lobby</span>
+          <label class="switch"><input id="chk-particles" type="checkbox"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <!-- Automatic character change -->
+      <div id="sec-auto" class="setting-section">
+        <div class="section-title" data-i18n="secAuto">Ganti Karakter Otomatis</div>
+        <div class="field-block">
+          <label data-i18n="lblAuto">Kapan berganti</label>
+          <div class="seg-group" id="seg-auto"><button type="button" class="seg-btn" data-val="off" data-i18n="optOff">Mati</button><button type="button" class="seg-btn" data-val="timer" data-i18n="optAutoTimer">Timer</button><button type="button" class="seg-btn" data-val="daily" data-i18n="optAutoDaily">Harian</button></div>
+        </div>
+        <div id="auto-pool-block" class="field-block hidden">
+            <label data-i18n="lblAutoPool">Diambil dari</label>
+            <div class="seg-group" id="seg-auto-pool"><button type="button" class="seg-btn" data-val="favorites" data-i18n="optPoolFav">Favorit</button><button type="button" class="seg-btn" data-val="cached" data-i18n="optPoolCached">Offline</button><button type="button" class="seg-btn" data-val="all" data-i18n="optPoolAll">Semua</button></div>
+          </div>
+        <div id="auto-timer-block" class="hidden">
+          <div class="field-block">
+            <label data-i18n="lblAutoEvery">Setiap</label>
+            <div class="seg-group" id="seg-auto-minutes"><button type="button" class="seg-btn" data-val="10">10 min</button><button type="button" class="seg-btn" data-val="30">30 min</button><button type="button" class="seg-btn" data-val="60">1 h</button><button type="button" class="seg-btn" data-val="180">3 h</button></div>
+          </div>
+          <div class="setting-hint" data-i18n="autoTimerHint"></div>
+        </div>
+        <div id="auto-daily-block" class="hidden">
+          <div id="auto-slots"></div>
+          <div class="auto-all">
+            <button type="button" class="mini-btn" id="btn-auto-all-day"></button>
+            <button type="button" class="mini-btn" id="btn-auto-all-mood" data-i18n="autoAllMood"></button>
+          </div>
+          <div class="setting-hint" data-i18n="autoDailyHint"></div>
+        </div>
+      </div>
+
+      <!-- Interaction -->
+      <div class="setting-section">
+        <div class="section-title" data-i18n="secInteraction">Interaksi Karakter</div>
+        <div class="field-block">
+          <label data-i18n="lblInterMode">Mode Interaksi</label>
+          <div class="seg-group" id="seg-interaction">
+            <button type="button" class="seg-btn active" data-val="enabled" data-i18n="optFull">Penuh</button>
+            <button type="button" class="seg-btn" data-val="gaze_only" data-i18n="optGazeOnly">Tatapan</button>
+            <button type="button" class="seg-btn" data-val="disabled" data-i18n="optOff">Mati</button>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span data-i18n="lblHoverGaze">Mata Ikuti Kursor Otomatis</span>
+          <label class="switch"><input id="chk-hover-gaze" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div id="row-desk-click" class="field-block">
+          <label data-i18n="lblDeskClick">Klik di Wallpaper Desktop</label>
+          <div class="seg-group" id="seg-desk-click">
+            <button type="button" class="seg-btn active" data-val="direct" data-i18n="optDirect">Langsung</button>
+            <button type="button" class="seg-btn" data-val="alt" data-i18n="optAltClick">Alt+Klik</button>
+            <button type="button" class="seg-btn" data-val="off" data-i18n="optOff">Mati</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice & Audio -->
+      <div class="setting-section">
+        <div class="section-title" data-i18n="secAudio">Audio & Voice Line</div>
+        <div class="toggle-row">
+          <span data-i18n="lblVoice">Suara Karakter (JP)</span>
+          <label class="switch"><input id="chk-voice" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">
+            <span data-i18n="lblVolume">Volume</span>
+            <span id="val-volume">80%</span>
+          </div>
+          <input id="range-volume" type="range" min="0" max="100" step="5" value="80">
+        </div>
+        <div id="row-volume-one" class="slider-row">
+          <div class="slider-label">
+            <span id="lbl-volume-one"></span>
+            <span id="val-volume-one">100%</span>
+          </div>
+          <input id="range-volume-one" type="range" min="0" max="150" step="5" value="100">
+        </div>
+        <div id="sound-out-block">
+          <button id="sound-out-btn" class="mini-btn" type="button" data-i18n="btnSoundOut">Pilih Speaker / Headset</button>
+          <div class="setting-hint" data-i18n="soundOutHint"></div>
+        </div>
+        <div class="toggle-row">
+          <span data-i18n="lblSubtitles">Tampilkan Teks Dialog</span>
+          <label class="switch"><input id="chk-subtitles" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="field-block">
+          <label data-i18n="lblSubLang">Bahasa Subtitle</label>
+          <div class="seg-group" id="seg-sub-lang"><button type="button" class="seg-btn" data-val="auto" data-i18n="optSubAuto">Otomatis</button><button type="button" class="seg-btn" data-val="id">ID</button><button type="button" class="seg-btn" data-val="en">EN</button><button type="button" class="seg-btn" data-val="ja">日本語</button></div>
+        </div>
+        <div class="toggle-row">
+          <span data-i18n="lblAutoGreet">Sapa Saat Ganti Karakter</span>
+          <label class="switch"><input id="chk-auto-greet" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span data-i18n="lblGreetBack">Sapa Saat Sensei Kembali</span>
+          <label class="switch"><input id="chk-greet-back" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span data-i18n="lblBirthdays">Rayakan Ulang Tahun Siswa</span>
+          <label class="switch"><input id="chk-birthdays" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <label class="key-row"><span data-i18n="lblUserBday">Ulang Tahun Sensei</span><input id="user-birthday" type="date" min="1950-01-01"></label>
+      </div>
+
+      <!-- Lobby music from the user's own files -->
+      <div id="sec-music" class="setting-section">
+        <div class="section-title" data-i18n="secMusic">Musik Lobby</div>
+        <div class="toggle-row">
+          <span data-i18n="lblMusic">Putar Musik</span>
+          <label class="switch"><input id="chk-music" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">
+            <span data-i18n="lblVolume">Volume</span>
+            <span id="val-music">40%</span>
+          </div>
+          <input id="range-music" type="range" min="0" max="100" step="5" value="40">
+        </div>
+        <div class="row-actions">
+          <button id="music-folder-btn" class="mini-btn" type="button" data-i18n="btnMusicFolder">Pilih Folder Musik</button>
+        </div>
+        <div id="music-status" class="cache-stats"></div>
+        <div class="setting-hint" data-i18n="musicHint"></div>
+      </div>
+
+      <!-- Performance & System -->
+      <div class="setting-section">
+        <div id="sec-system-title" class="section-title" data-i18n="secSystem">Performa & Windows</div>
+        <div class="field-block">
+          <label data-i18n="lblGraphics">Kualitas Grafis</label>
+          <div class="seg-group" id="seg-graphics"><button type="button" class="seg-btn" data-val="high" data-i18n="optGfxHigh">Tinggi</button><button type="button" class="seg-btn" data-val="low" data-i18n="optGfxLow">Hemat</button></div>
+          <div class="setting-hint" data-i18n="gfxHint"></div>
+        </div>
+        <div class="field-block">
+          <label data-i18n="lblFps">Batas FPS</label>
+          <div class="seg-group" id="seg-fps">
+            <button type="button" class="seg-btn" data-val="30">30</button>
+            <button type="button" class="seg-btn active" data-val="60">60</button>
+            <button type="button" class="seg-btn" data-val="120">120</button>
+          </div>
+        </div>
+        <div id="row-smart-sleep" class="toggle-row">
+          <span data-i18n="lblSmartSleep">Smart Sleep (Pause Game Fullscreen)</span>
+          <label class="switch"><input id="chk-smart-sleep" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div id="row-maximized" class="toggle-row">
+          <span data-i18n="lblMaximized">Jeda Saat Jendela Di-maximize</span>
+          <label class="switch"><input id="chk-maximized" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div id="row-battery" class="field-block">
+          <label data-i18n="lblBattery">Saat Memakai Baterai</label>
+          <div class="seg-group" id="seg-battery"><button type="button" class="seg-btn" data-val="normal" data-i18n="optBatNormal">Normal</button><button type="button" class="seg-btn" data-val="fps" data-i18n="optBatFps">30 FPS</button><button type="button" class="seg-btn" data-val="pause" data-i18n="optBatPause">Jeda</button></div>
+        </div>
+        <div id="row-monitors" class="hidden">
+          <div class="field-block">
+            <label data-i18n="lblMonitors">Pasang di Monitor</label>
+            <div class="seg-group" id="seg-monitors"><button type="button" class="seg-btn" data-val="primary" data-i18n="optMonPrimary">Utama</button><button type="button" class="seg-btn" data-val="all" data-i18n="optMonAll">Semua</button></div>
+          </div>
+          <div id="screen-students"></div>
+        </div>
+        <div id="row-desktops" class="field-block hidden">
+          <label data-i18n="lblDesktops">Karakter per Virtual Desktop</label>
+          <div id="desktop-students"></div>
+        </div>
+        <div id="row-hotkeys">
+        <div class="toggle-row">
+          <span data-i18n="lblHotkeys">Shortcut Keyboard</span>
+          <label class="switch"><input id="chk-hotkeys" type="checkbox"><span class="slider"></span></label>
+        </div>
+          <div class="seg-group" id="seg-hotkey-mods"><button type="button" class="seg-btn" data-val="ctrl+alt+shift">Ctrl+Alt+Shift</button><button type="button" class="seg-btn" data-val="ctrl+alt">Ctrl+Alt</button><button type="button" class="seg-btn" data-val="win+alt">Win+Alt</button></div>
+          <div id="hotkey-keys"></div>
+          <div class="setting-hint" data-i18n="hotkeyHint"></div>
+          <div id="hotkey-busy" class="setting-hint"></div>
+        </div>
+        <div id="row-startup" class="toggle-row">
+          <span data-i18n="lblStartup">Jalankan Saat Windows Startup</span>
+          <label class="switch"><input id="chk-startup" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div class="field-block">
+          <label data-i18n="lblLang">Bahasa / Language</label>
+          <div class="seg-group" id="seg-lang">
+            <button type="button" class="seg-btn active" data-val="id">Indonesia</button>
+            <button type="button" class="seg-btn" data-val="en">English</button>
+            <button type="button" class="seg-btn" data-val="ja">日本語</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- General Media Fit (only shown or useful for General mode) -->
+      <div class="setting-section">
+        <div class="section-title" data-i18n="secGeneralFit">Tampilan General (Video/Gambar)</div>
+        <div class="seg-group" id="seg-media-fit">
+          <button type="button" class="seg-btn active" data-val="cover">Cover</button>
+          <button type="button" class="seg-btn" data-val="contain">Contain</button>
+          <button type="button" class="seg-btn" data-val="fill">Stretch</button>
+        </div>
+        <div class="field-block" style="margin-top:10px">
+          <label data-i18n="lblSlides">Ganti Gambar Setiap</label>
+          <div class="seg-group" id="seg-slides"><button type="button" class="seg-btn" data-val="60">1 min</button><button type="button" class="seg-btn" data-val="300">5 min</button><button type="button" class="seg-btn" data-val="900">15 min</button><button type="button" class="seg-btn" data-val="3600">1 h</button></div>
+        </div>
+        <div class="toggle-row" style="margin-top:10px">
+          <span data-i18n="lblParallax">Efek Parallax Kursor</span>
+          <label class="switch"><input id="chk-parallax" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <!-- Clock on the wallpaper -->
+      <div class="setting-section">
+        <div class="section-title" data-i18n="secClock">Jam di Wallpaper</div>
+        <div class="seg-group" id="seg-clock"><button type="button" class="seg-btn" data-val="off" data-i18n="optOff">Mati</button><button type="button" class="seg-btn" data-val="tl" data-i18n="optClockTL">Kiri Atas</button><button type="button" class="seg-btn" data-val="tr" data-i18n="optClockTR">Kanan Atas</button><button type="button" class="seg-btn" data-val="bl" data-i18n="optClockBL">Kiri Bawah</button><button type="button" class="seg-btn" data-val="br" data-i18n="optClockBR">Kanan Bawah</button></div>
+      </div>
+
+      <!-- Alarm and timer -->
+      <div id="sec-alarm" class="setting-section">
+        <div class="section-title" data-i18n="secAlarm">Alarm &amp; Timer</div>
+        <div class="toggle-row">
+          <span data-i18n="lblAlarm">Alarm Harian</span>
+          <label class="switch"><input id="chk-alarm" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <label class="key-row"><span data-i18n="lblAlarmAt">Jam Alarm</span><input id="alarm-at" type="time"></label>
+        <div class="field-block">
+          <label data-i18n="lblTimer">Timer</label>
+          <div id="timer-buttons" class="row-actions"><button type="button" class="mini-btn" data-min="5">5 min</button><button type="button" class="mini-btn" data-min="15">15 min</button><button type="button" class="mini-btn" data-min="25">25 min</button><button type="button" class="mini-btn" data-min="60">60 min</button></div>
+          <div class="key-row"><span id="timer-left"></span><button id="timer-stop-btn" type="button" class="mini-btn hidden" data-i18n="btnTimerStop">Hentikan</button></div>
+        </div>
+        <div class="setting-hint" data-i18n="alarmHint"></div>
+      </div>
+
+      <!-- Settings backup -->
+      <div id="sec-backup" class="setting-section">
+        <div class="section-title" data-i18n="secBackup">Cadangan Pengaturan</div>
+        <div class="row-actions">
+          <button id="export-btn" class="mini-btn" type="button" data-i18n="btnExport">Simpan Cadangan</button>
+          <button id="import-btn" class="mini-btn" type="button" data-i18n="btnImport">Pulihkan Cadangan</button>
+        </div>
+      </div>
+
+      <!-- Cache Info -->
+      <div class="setting-section">
+        <div class="section-title" data-i18n="secCache">Penyimpanan Offline</div>
+        <div id="cache-stats-text" class="cache-stats">Memeriksa cache...</div>
+        <div id="row-cache-limit" class="field-block" style="margin-top:8px">
+          <label data-i18n="lblCacheLimit">Batas Ukuran</label>
+          <div class="seg-group" id="seg-cache-limit"><button type="button" class="seg-btn" data-val="1">1 GB</button><button type="button" class="seg-btn" data-val="2">2 GB</button><button type="button" class="seg-btn" data-val="5">5 GB</button><button type="button" class="seg-btn" data-val="10">10 GB</button><button type="button" class="seg-btn" data-val="0" data-i18n="optNoLimit">Tanpa Batas</button></div>
+          <div class="setting-hint" data-i18n="cacheLimitHint"></div>
+        </div>
+        <div class="row-actions" style="margin-top:8px">
+          <button id="open-cache-btn" class="mini-btn" type="button" data-i18n="btnOpenCache">Buka Folder</button>
+          <button id="clear-cache-btn" class="mini-btn danger" type="button" data-i18n="btnClearCache">Bersihkan Cache</button>
+        </div>
+      </div>
+
+      <!-- Credit -->
+      <div id="sec-credit" class="setting-section">
+        <div class="section-title" data-i18n="secCredit">Credit</div>
+        <div class="credit-game" data-i18n="creditGame">Blue Archive © NEXON Games, NEXON Korea &amp; Yostar</div>
+        <p class="setting-hint" data-i18n="creditText"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hub Modal (Hoshivetw-Inspired Mode Selector + Character Archive) -->
+  <div id="hub-modal" class="hidden" role="dialog" aria-label="Azure Live2D">
+    <div id="hub-backdrop" class="modal-backdrop"></div>
+    <div class="hub-shell">
+      <header class="hub-header">
+        <div class="hub-brand">
+          <div class="halo-badge">
+            <img src="app-icon.png" alt="" class="app-brand-img" />
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <h2>AZURE LIVE2D</h2>
+              <span id="tester-hub-badge" class="tester-badge hidden">TESTER • 5 TEMA</span>
+            </div>
+            <span id="hub-ver-label" class="hub-ver">Windows x64 Desktop Engine</span>
+          </div>
+        </div>
+
+        <nav class="hub-tabs">
+          <button id="tab-modes-btn" class="hub-tab active" type="button" data-i18n="tabModes">Tipe Wallpaper</button>
+          <button id="tab-gallery-btn" class="hub-tab" type="button">
+            <span data-i18n="tabGallery">Galeri Karakter</span>
+            <span class="tab-count" id="gallery-count-badge">285</span>
+          </button>
+        </nav>
+
+        <div class="hub-right">
+          <button id="hub-theme-toggle-btn" class="theme-toggle" type="button" aria-label="Ganti tema tampilan" title="Ganti tema tampilan"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">LIGHT</span></button>
+          <button id="hub-apply-btn" class="pill-btn cta-btn" type="button" data-i18n="btnApplyWallpaper">Pasang Wallpaper</button>
+          <button id="close-hub-btn" class="icon-close" type="button">&times;</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: Mode Selector (Screenshot 2 style) -->
+      <section id="view-modes" class="hub-view">
+        <div class="workspace-heading">
+          <div><div class="workspace-kicker">SCHALE / WALLPAPER CONTROL <span>— 01</span></div><h1 data-i18n="workspaceTitle">Ruang wallpaper</h1><p data-i18n="workspaceDesc">Pilih sumber, lalu atur tampilan untuk desktop Anda.</p></div>
+          <div class="workspace-stamp"><span>PERSONAL TERMINAL</span><strong>LIVE / 2D</strong><span>MEMORIAL LOBBY</span></div>
+        </div>
+        <div class="panel-heading"><span class="panel-number">01</span><span data-i18n="sourceHeading">SUMBER WALLPAPER</span><span class="panel-heading-meta">SELECT / MODE</span></div>
+        <div class="mode-grid">
+          <!-- Card 1: GENERAL -->
+          <div id="card-mode-general" class="mode-card amber" tabindex="0">
+            <div class="mode-icon">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="13" width="34" height="24" rx="4"/>
+                <path d="M7 20h34M15 13l4 7M25 13l4 7M34 13l3 5"/>
+              </svg>
+            </div>
+            <div class="mode-title">GENERAL</div>
+            <div class="mode-desc" data-i18n="descGeneral">Video, Gambar, GIF Lokal</div>
+            <div class="mode-foot">
+              <span class="mode-pill" data-i18n="btnPickMedia">Pilih File Media</span>
+              <button id="pick-slides-btn" type="button" class="mode-pill" data-i18n="btnPickSlides">Folder Slideshow</button>
+              <span class="info-circle">i</span>
+            </div>
+          </div>
+
+          <!-- Card 2: LOCAL SPINE -->
+          <div id="card-mode-localspine" class="mode-card purple" tabindex="0">
+            <div class="mode-icon">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="12" width="22" height="22" rx="4"/>
+                <rect x="18" y="8" width="22" height="22" rx="4" opacity="0.55"/>
+                <circle cx="24" cy="23" r="4"/>
+              </svg>
+            </div>
+            <div class="mode-title">CUSTOM SPINE</div>
+            <div class="mode-desc" data-i18n="descCustomSpine">Import Folder .skel / .atlas</div>
+            <div class="mode-foot">
+              <span class="mode-pill" data-i18n="btnPickFolder">Pilih Folder Spine</span>
+              <span class="info-circle">i</span>
+            </div>
+          </div>
+
+          <!-- Card 3: LIVE2D (Wide Hero Card matching Screenshot 2) -->
+          <div id="card-mode-live2d" class="mode-card blue wide" tabindex="0">
+            <div class="mode-icon">
+              <svg viewBox="0 0 56 48" width="52" height="44" fill="none" stroke="currentColor" stroke-width="2.6">
+                <circle cx="21" cy="24" r="11"/>
+                <circle cx="28" cy="24" r="11"/>
+                <circle cx="35" cy="24" r="11"/>
+              </svg>
+            </div>
+            <div class="mode-title">LIVE2D</div>
+            <div class="mode-desc" data-i18n="descLive2D">Model Spine Interaktif Blue Archive (285 Siswa)</div>
+            <div class="mode-foot">
+              <span class="mode-pill" data-i18n="btnBrowseStudents">Buka Galeri Siswa &rarr;</span>
+              <span class="info-circle">i</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Picks Strip -->
+        <div class="quick-strip-header">
+          <h4 data-i18n="quickPicksTitle">Pilihan Populer &amp; Tersimpan Offline</h4>
+          <button id="go-all-students-btn" class="link-btn" type="button" data-i18n="btnSeeAll">Lihat Semua 285 &rarr;</button>
+        </div>
+        <div id="quick-picks-grid" class="quick-grid"></div>
+      </section>
+
+      <!-- TAB 2: Character Gallery (Screenshot 3 style) -->
+      <section id="view-gallery" class="hub-view hidden">
+        <div class="gallery-toolbar">
+          <div class="panel-heading"><span class="panel-number">02</span><span data-i18n="archiveHeading">ARSIP KARAKTER</span></div>
+          <p class="gallery-help" data-i18n="galleryHelp">Cari siswa atau pilih sekolah untuk menyaring arsip.</p>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input id="student-search" type="search" placeholder="Cari siswa, sekolah, klub, CV..." data-i18n-placeholder="searchPh">
+          </div>
+
+          <div class="filter-caption" data-i18n="schoolHeading">SEKOLAH / FILTER</div>
+          <div class="filter-pills" id="school-filters">
+            <button type="button" class="filter-pill active" data-school="ALL" data-i18n="filterAll">Semua</button>
+            <button type="button" class="filter-pill" data-school="Abydos">Abydos</button>
+            <button type="button" class="filter-pill" data-school="Gehenna">Gehenna</button>
+            <button type="button" class="filter-pill" data-school="Trinity">Trinity</button>
+            <button type="button" class="filter-pill" data-school="Millennium">Millennium</button>
+            <button type="button" class="filter-pill" data-school="Hyakkiyako">Hyakkiyako</button>
+            <button type="button" class="filter-pill" data-school="RedWinter">Red Winter</button>
+            <button type="button" class="filter-pill" data-school="Shanhaijing">Shanhaijing</button>
+            <button type="button" class="filter-pill" data-school="SRT">SRT</button>
+            <button type="button" class="filter-pill" data-school="Arius">Arius</button>
+            <button type="button" class="filter-pill" data-school="Valkyrie">Valkyrie</button>
+            <button type="button" class="filter-pill" data-school="OTHER" data-i18n="filterOther">Lainnya</button>
+          </div>
+
+          <div id="gallery-results-label" class="gallery-results" aria-live="polite"></div>
+          <div class="gallery-subfilters">
+            <button type="button" id="filter-fav-btn" class="mini-filter-btn">★ <span data-i18n="filterFav">Favorit</span></button>
+            <button type="button" id="filter-cached-btn" class="mini-filter-btn">✓ <span data-i18n="filterCached">Offline Ready</span></button>
+          </div>
+          <label class="key-row"><span data-i18n="lblSort">Urutkan</span><select id="gallery-sort"><option value="name" data-i18n="sortName">A–Z</option><option value="newest" data-i18n="sortNewest">Terbaru</option><option value="birthday" data-i18n="sortBirthday">Ulang tahun terdekat</option></select></label>
+          <button type="button" id="download-favs-btn" class="mini-filter-btn">↓ <span id="download-favs-label" data-i18n="btnDownloadFavs">Unduh Semua Favorit</span></button>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Variant / Costume Picker Popover Modal -->
+  <div id="variant-modal" class="hidden">
+    <div id="variant-backdrop" class="modal-backdrop"></div>
+    <div class="variant-sheet">
+      <div class="variant-header">
+        <div>
+          <h3 id="variant-title">Nonomi</h3>
+          <span id="variant-meta" class="variant-meta">Abydos • Countermeasures Council</span>
+        </div>
+        <button id="close-variant-btn" class="icon-close" type="button">&times;</button>
+      </div>
+      <div id="variant-list" class="variant-list"></div>
+    </div>
+  </div>
+
+  <!-- Voice lines of the character on screen -->
+  <dialog id="lines-dialog" class="az-dialog" aria-labelledby="lines-title">
+    <header><h3 id="lines-title"></h3><button type="button" class="icon-close dialog-close">&times;</button></header>
+    <input id="lines-search" type="search" data-i18n-placeholder="linesSearch" placeholder="Cari kalimat..." aria-labelledby="lines-title">
+    <ul id="lines-list"></ul>
+  </dialog>
+
+  <!-- What an update brought -->
+  <dialog id="news-dialog" class="az-dialog" aria-labelledby="news-title">
+    <header><h3 id="news-title"></h3><button type="button" class="icon-close dialog-close">&times;</button></header>
+    <ul id="news-list"></ul>
+    <footer><button type="button" class="pill-btn cta-btn dialog-close" data-i18n="welcomeBtnOk">Mengerti</button></footer>
+  </dialog>
+
+  <script src="vendor/pixi.min.js"></script>
+  <script src="vendor/spine-pixi-v7.min.js"></script>
+  <script src="companion.js"></script>
+  <script src="lobby-fx.js"></script>
+  <script src="i18n.js"></script>
+  <script>localStorage.setItem('ba_live2d_settings_v1', JSON.stringify({ studentId: new URLSearchParams(location.search).get('id') || 'airi', lang: 'id', skipIntro: true, greetBack: false, autoGreet: false, birthdays: false }));</script>
+  <script src="app.js"></script>
+</body>
+</html>

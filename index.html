@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Live2D: wallpaper Blue Archive interaktif untuk Windows</title>
+<meta name="description" content="Wallpaper interaktif gratis untuk Windows 10 dan 11 dengan 285 Live2D Blue Archive. Buatan penggemar, lengkap dengan suara dan subtitle Indonesia.">
+<meta property="og:title" content="Azure Live2D">
+<meta property="og:description" content="Desktop-mu, ditemani 285 Live2D Blue Archive. Gratis untuk Windows.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="media/mplus1-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "M PLUS 1"; src: url(media/mplus1-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+:root { --page: #f4f8fb; --panel: #fff; --line: #b9cbdc; --text: #172c40; --muted: #52687c; --link: #00709f; --action: #1fbdf2; --on-action: #0d1925; --shadow: 0 18px 48px rgba(18, 40, 58, .2); }
+@media (prefers-color-scheme: dark) { :root { --page: #0d1925; --panel: #192a3a; --line: #405c73; --text: #e8f3fb; --muted: #a4b9c9; --link: #33c8f3; --shadow: 0 18px 48px rgba(0, 0, 0, .45); } }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font: 400 17px/28px "M PLUS 1", "Segoe UI", system-ui, sans-serif; color: var(--text); background: var(--page); }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+h1 { font-size: 56px; line-height: 62px; letter-spacing: -.02em; }
+h2 { font-size: 36px; line-height: 44px; letter-spacing: -.01em; }
+h3 { font-size: 22px; line-height: 30px; }
+p { max-width: 65ch; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.utuh { white-space: nowrap; }
+.isi { width: min(1160px, 100% - 48px); margin-inline: auto; }
+.muted, figcaption { color: var(--muted); }
+.lompat { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 12px 16px; background: var(--panel); }
+.lompat:focus { top: 12px; }
+
+.atas { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+.atas .isi { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.merek { display: flex; align-items: center; gap: 12px; margin-right: auto; color: var(--text); font-weight: 800; text-decoration: none; }
+.merek img { width: 32px; height: 32px; border-radius: 4px; }
+.atas nav { display: flex; gap: 24px; }
+.atas nav a { padding: 10px 0; color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none; }
+.atas nav a:hover { text-decoration: underline; }
+
+.tombol { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; font: inherit; font-weight: 800; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; cursor: pointer; }
+.tombol:hover { border-color: var(--text); }
+.tombol.utama { color: var(--on-action); background: var(--action); border-color: var(--action); }
+.tombol.utama:hover { background: #12aadc; }
+.baris { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.buka { padding: 72px 0 112px; }
+.buka .kata { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 72px; align-items: end; margin-bottom: 40px; }
+.buka .kata p { margin-bottom: 24px; }
+.kecil { margin-top: 12px; font-size: 14px; line-height: 22px; color: var(--muted); }
+.desktop { overflow: hidden; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); background: #0d1925; }
+.layar { position: relative; aspect-ratio: 16 / 9; }
+.layar > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+#demo { opacity: 0; transition: opacity .5s; }
+#demo.siap { opacity: 1; }
+.taskbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; color: #e8f3fb; background: #0d1925; }
+.taskbar img { width: 28px; height: 28px; border-radius: 4px; }
+.taskbar span { font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.waktu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.waktu .tombol { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+.waktu [aria-pressed="true"] { color: var(--on-action); background: var(--action); border-color: var(--action); }
+#jeda { margin-left: auto; }
+
+section { padding-bottom: 112px; }
+.judul { display: grid; gap: 12px; margin-bottom: 40px; }
+.duo { display: grid; grid-template-columns: 16fr 9fr; gap: 24px; }
+.duo video { width: 100%; border-radius: 4px; aspect-ratio: 16 / 9; object-fit: cover; }
+.duo figure:last-child video { aspect-ratio: 1; }
+figcaption { margin-top: 12px; }
+figcaption b { color: var(--text); }
+#trailer { width: 100%; margin-top: 48px; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
+
+.jadwal { list-style: none; padding: 0; border-top: 4px solid var(--action); }
+.jadwal li { display: grid; grid-template-columns: 130px 260px 1fr; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.jam { font-size: 36px; line-height: 44px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wajah { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.wajah img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 4px; }
+
+.jendela { border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); }
+.fitur { display: grid; grid-template-columns: 1fr 1.7fr; gap: 24px 72px; align-items: center; }
+.fitur + .fitur { grid-template-columns: 1.7fr 1fr; margin-top: 72px; }
+.fitur h3 { margin-bottom: 8px; }
+.lain { columns: 2; column-gap: 72px; margin-top: 72px; padding: 24px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.lain li { break-inside: avoid; padding: 6px 0; }
+
+.ringan { padding: 72px 0; margin-bottom: 112px; background: var(--panel); border-block: 1px solid var(--line); }
+.ringan .isi { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 72px; }
+.ringan p + p { margin-top: 16px; }
+
+.langkah { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 0; list-style: none; counter-reset: n; }
+.langkah li { counter-increment: n; padding-top: 16px; border-top: 4px solid var(--action); }
+.langkah h3::before { content: counter(n) ". "; }
+.langkah p { margin-top: 8px; }
+code { font: 14px/22px Consolas, monospace; overflow-wrap: anywhere; }
+.periksa { margin-top: 40px; }
+
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { padding: 18px 0; font-weight: 800; cursor: pointer; }
+details p { padding: 0 0 20px 20px; }
+
+footer { padding: 72px 0; background: var(--panel); border-top: 4px solid var(--action); }
+footer .isi { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; }
+footer h2 { margin-bottom: 20px; }
+footer p + p { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  h1 { font-size: 36px; line-height: 42px; }
+  h2 { font-size: 28px; line-height: 36px; }
+  .atas nav { display: none; }
+  .buka { padding: 40px 0 72px; }
+  section { padding-bottom: 72px; }
+  .ringan { margin-bottom: 72px; padding: 48px 0; }
+  .buka .kata, .duo, .fitur, .fitur + .fitur, .ringan .isi, .langkah, footer .isi { grid-template-columns: 1fr; }
+  .fitur + .fitur > div { order: -1; }
+  .duo figure:last-child video { aspect-ratio: 16 / 9; }
+  .jadwal li { grid-template-columns: 100px 1fr; gap: 12px 16px; }
+  .jam { font-size: 28px; line-height: 36px; }
+  .wajah { grid-column: 1 / -1; }
+  .lain { columns: 1; margin-top: 48px; }
+}
+@media (max-width: 480px) { .atas .tombol { min-height: 44px; padding: 8px 14px; font-size: 15px; } #jeda { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas">
+  <div class="isi">
+    <a class="merek" href="#"><img src="assets/icon.png" alt="">Azure Live2D</a>
+    <nav aria-label="Utama"><a href="#fitur">Fitur</a><a href="#pasang">Cara memasang</a><a href="#tanya">Tanya jawab</a></nav>
+    <a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.1/AzureLive2D_Setup_v1.6.1_x64.exe" download>Unduh</a>
+  </div>
+</header>
+
+<main id="isi">
+  <div class="buka isi">
+    <div class="kata">
+      <h1><span class="utuh">Desktop-mu</span>, ditemani 285 Live2D Blue Archive.</h1>
+      <div>
+        <p>Wallpaper interaktif gratis untuk Windows 10 dan 11. Matanya mengikuti kursor, dan ia menjawab saat kamu klik.</p>
+        <div class="baris"><a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.1/AzureLive2D_Setup_v1.6.1_x64.exe" download>Unduh v1.6.1</a><a class="tombol" href="#trailer">Lihat trailernya</a></div>
+        <p class="kecil">Installer 8 MB, untuk Windows 64-bit. Buatan penggemar, bukan produk resmi.</p>
+      </div>
+    </div>
+    <div class="desktop">
+      <div class="layar"><video id="layar" data-loop src="media/pagi.mp4" poster="media/pagi.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Rekaman wallpaper Airi di pagi hari"></video></div>
+      <div class="taskbar" aria-hidden="true"><img src="assets/icon.png" alt=""><span id="jam"></span></div>
+    </div>
+    <div class="waktu" role="group" aria-label="Ganti suasana wallpaper">
+      <button class="tombol" type="button" data-waktu="pagi" data-id="airi" data-nama="Airi di pagi hari" aria-pressed="true">Pagi</button>
+      <button class="tombol" type="button" data-waktu="siang" data-id="juri" data-nama="Juri di siang hari" aria-pressed="false">Siang</button>
+      <button class="tombol" type="button" data-waktu="sore" data-id="serika" data-nama="Serika di sore hari" aria-pressed="false">Sore</button>
+      <button class="tombol" type="button" data-waktu="malam" data-id="kayoko" data-nama="Kayoko di malam hari" aria-pressed="false">Malam</button>
+      <button class="tombol" type="button" id="bicara" hidden>Ajak bicara</button>
+      <button class="tombol" type="button" id="jeda">Jeda gerakan</button>
+    </div>
+    <p class="kecil" id="petunjuk" hidden>Ini bukan video. Gerakkan kursor, klik orangnya, atau tahan dan usap kepalanya.</p>
+  </div>
+
+  <section class="isi">
+    <div class="judul"><h2>Usap kepalanya. Ajak ngobrol.</h2><p>Tiap karakter punya reaksi sendiri, lengkap dengan suara dan gerak mulutnya.</p></div>
+    <div class="duo">
+      <figure><video data-loop src="media/usap.mp4" poster="media/usap.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Shiroko memejamkan mata saat kepalanya diusap"></video><figcaption><b>Tahan dan gerakkan kursor</b> di kepalanya untuk headpat.</figcaption></figure>
+      <figure><video data-loop src="media/bicara.mp4" poster="media/bicara.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Mika berbicara dengan mulut yang bergerak"></video><figcaption><b>Klik untuk bicara.</b> 9.000+ dialog bersuara Jepang, dengan subtitle Indonesia, Inggris, dan Jepang.</figcaption></figure>
+    </div>
+    <video id="trailer" src="media/trailer.mp4" poster="media/trailer.jpg" controls playsinline preload="none" aria-label="Trailer Azure Live2D, 1 menit 12 detik"></video>
+  </section>
+
+  <section class="isi">
+    <div class="judul"><h2>Pagi cerah, malam tenang.</h2><p>Nyalakan jadwal harian, lalu Azure Live2D memilih karakter yang suasananya cocok dengan jamnya. Setiap hari berbeda, atau kamu tentukan sendiri siapa yang muncul.</p></div>
+    <ul class="jadwal">
+        <li>
+          <span class="jam">05.00</span>
+          <div><h3>Pagi</h3><p>cerah dan lembut, 66 karakter</p></div>
+          <div class="wajah"><img src="media/airi.webp" alt="Airi" width="200" height="226" loading="lazy"><img src="media/hifumi.webp" alt="Hifumi" width="200" height="226" loading="lazy"><img src="media/mari.webp" alt="Mari" width="200" height="226" loading="lazy"><img src="media/koyuki.webp" alt="Koyuki" width="200" height="226" loading="lazy"><img src="media/yukari.webp" alt="Yukari" width="200" height="226" loading="lazy"><img src="media/shiroko.webp" alt="Shiroko" width="200" height="226" loading="lazy"></div>
+        </li>
+        <li>
+          <span class="jam">10.00</span>
+          <div><h3>Siang</h3><p>terik dan ramai, 82 karakter</p></div>
+          <div class="wajah"><img src="media/juri.webp" alt="Juri" width="200" height="226" loading="lazy"><img src="media/hoshino.webp" alt="Hoshino" width="200" height="226" loading="lazy"><img src="media/tsumugi.webp" alt="Tsumugi" width="200" height="226" loading="lazy"><img src="media/chise_swimsuit.webp" alt="Chise (Swimsuit)" width="200" height="226" loading="lazy"><img src="media/junko.webp" alt="Junko" width="200" height="226" loading="lazy"><img src="media/momiji.webp" alt="Momiji" width="200" height="226" loading="lazy"></div>
+        </li>
+        <li>
+          <span class="jam">16.00</span>
+          <div><h3>Sore</h3><p>langit mulai jingga, 56 karakter</p></div>
+          <div class="wajah"><img src="media/erika.webp" alt="Erika" width="200" height="226" loading="lazy"><img src="media/serika.webp" alt="Serika" width="200" height="226" loading="lazy"><img src="media/subaru.webp" alt="Subaru" width="200" height="226" loading="lazy"><img src="media/kei.webp" alt="Kei" width="200" height="226" loading="lazy"><img src="media/reisa.webp" alt="Reisa" width="200" height="226" loading="lazy"><img src="media/miyu.webp" alt="Miyu" width="200" height="226" loading="lazy"></div>
+        </li>
+        <li>
+          <span class="jam">19.00</span>
+          <div><h3>Malam</h3><p>gelap dan tenang, 80 karakter</p></div>
+          <div class="wajah"><img src="media/kayoko.webp" alt="Kayoko" width="200" height="226" loading="lazy"><img src="media/nodoka.webp" alt="Nodoka" width="200" height="226" loading="lazy"><img src="media/neru.webp" alt="Neru" width="200" height="226" loading="lazy"><img src="media/shigure.webp" alt="Shigure" width="200" height="226" loading="lazy"><img src="media/suzumi.webp" alt="Suzumi" width="200" height="226" loading="lazy"><img src="media/mine.webp" alt="Mine" width="200" height="226" loading="lazy"></div>
+        </li>
+    </ul>
+  </section>
+
+  <section class="isi" id="fitur">
+    <div class="judul"><h2>Semuanya diatur dari satu jendela.</h2></div>
+    <div class="fitur">
+      <div><h3>Cari siapa saja</h3><p>Saring menurut sekolah, cari namanya, lalu tandai favoritmu. Karakter yang sudah diunduh bisa dipakai tanpa internet.</p></div>
+      <img class="jendela" src="media/galeri.jpg" alt="Galeri karakter dengan pencarian dan saringan sekolah" width="1280" height="760" loading="lazy">
+    </div>
+    <div class="fitur">
+      <img class="jendela" src="media/dialog.jpg" alt="Daftar dialog Airi dengan kolom pencarian dan tombol putar" width="780" height="463" loading="lazy">
+      <div><h3>Putar kalimat favorit</h3><p>Semua dialog tersusun dalam satu daftar. Cari sepotong kalimat, lalu dengarkan lagi.</p></div>
+    </div>
+    <ul class="lain">
+      <li>Alarm dan timer dengan sapaan karakter</li>
+      <li>Karakter berbeda untuk tiap virtual desktop</li>
+      <li>Slideshow dari folder gambar dan video sendiri</li>
+      <li>Jam di wallpaper dan musik lobby dari file sendiri</li>
+      <li>Ucapan ulang tahun, Halloween, Natal, dan Tahun Baru</li>
+      <li>Tampilan Indonesia, Inggris, dan Jepang</li>
+    </ul>
+  </section>
+
+  <div class="ringan">
+    <div class="isi">
+      <h2>Berhenti saat kamu tidak melihatnya.</h2>
+      <div><p>Wallpaper dijeda saat kamu membuka game atau aplikasi layar penuh, dan saat layar terkunci. Di laptop, kamu bisa membatasinya ke 30 FPS atau menjedanya selama memakai baterai.</p><p class="muted">Biar jelas dari awal: di PC tempat kami menguji, Azure Live2D memakai sekitar 660 MB memori, dan 900 MB saat jendela pengaturannya terbuka.</p></div>
+    </div>
+  </div>
+
+  <section class="isi" id="pasang">
+    <div class="judul"><h2>Terpasang dalam tiga langkah.</h2></div>
+    <ol class="langkah">
+      <li><h3>Unduh dan buka</h3><p>Jalankan <code>AzureLive2D_Setup_v1.6.1_x64.exe</code>.</p></li>
+      <li><h3>Lewati peringatan</h3><p>Installer ini belum punya tanda tangan digital, jadi Windows bisa memperingatkanmu. Pilih <b>Info selengkapnya</b>, lalu <b>Tetap jalankan</b>.</p></li>
+      <li><h3>Pilih karaktermu</h3><p>Buka <b>Galeri Karakter</b>, lalu klik <b>Pasang Wallpaper</b>.</p></li>
+    </ol>
+    <div class="periksa"><p>Ingin memastikan file-nya asli? Cocokkan kode SHA-256 ini:</p><code>15f8491f8a0c6fd397b7edeff07cd765a26b0939fea97ea72e5fbe8bede1c36e</code></div>
+  </section>
+
+  <section class="isi" id="tanya">
+    <div class="judul"><h2>Tanya jawab</h2></div>
+    <details><summary>Apakah benar-benar gratis?</summary><p>Ya. Tidak ada iklan, langganan, atau pembelian di dalam aplikasi.</p></details>
+    <details><summary>Apakah ini aplikasi resmi Blue Archive?</summary><p>Bukan. Azure Live2D dibuat oleh penggemar dan tidak berafiliasi dengan NEXON atau Yostar.</p></details>
+    <details><summary>Apakah harus selalu terhubung ke internet?</summary><p>Tidak. Nonomi langsung siap tanpa internet. Karakter lain diunduh saat pertama kali dipilih, lalu tersimpan di PC-mu.</p></details>
+    <details><summary>Apakah bisa dipakai di HP atau Mac?</summary><p>Untuk sekarang v1.6.1 hanya tersedia untuk Windows 10 dan 11, 64-bit.</p></details>
+    <details><summary>Bagaimana cara menghapusnya?</summary><p>Lewat <b>Setelan › Aplikasi</b> di Windows. Saat menghapus, kamu bisa memilih apakah unduhan dan pengaturannya ikut dihapus.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="isi">
+    <div><h2>Siap menemani harimu, Sensei?</h2><a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.1/AzureLive2D_Setup_v1.6.1_x64.exe" download>Unduh v1.6.1 untuk Windows</a></div>
+    <div><p><b>Blue Archive © NEXON Games, NEXON Korea &amp; Yostar.</b></p><p class="muted">Semua karakter, ilustrasi, animasi, dan suara adalah milik mereka. Azure Live2D dibuat oleh penggemar, gratis, dan bukan produk resmi NEXON.</p></div>
+  </div>
+</footer>
+
+<script>
+const layar = document.getElementById("layar"), jeda = document.getElementById("jeda"), tombol = [...document.querySelectorAll("[data-waktu]")], loop = [...document.querySelectorAll("[data-loop]")];
+let diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const terlihat = new Set();
+const putar = (v) => (!diam && terlihat.has(v) ? v.play().catch(() => {}) : v.pause());
+const tulisJeda = () => { jeda.textContent = diam ? "Putar gerakan" : "Jeda gerakan"; };
+
+// The app's own engine, where there is a mouse to play with. The video stays until the character is ready, and for good if she never is.
+let demo = null, tunggu = 0;
+const mesin = () => demo?.contentWindow?.demo, idKini = () => tombol.find((t) => t.getAttribute("aria-pressed") === "true").dataset.id;
+function tungguSiap() {
+  clearInterval(tunggu);
+  demo.classList.remove("siap");
+  tunggu = setInterval(() => {
+    const m = mesin();
+    if (!m?.ready) return;
+    if (m.id !== idKini()) { m.show(idKini()); return; }
+    clearInterval(tunggu);
+    demo.classList.add("siap");
+    bicara.hidden = petunjuk.hidden = false;
+    if (!terlihat.has(layar)) m.pause(true);
+  }, 200);
+}
+function pasangDemo() {
+  demo = Object.assign(document.createElement("iframe"), { id: "demo", title: "Karakter Live2D yang bisa diajak bicara dan diusap kepalanya", tabIndex: -1, allow: "autoplay", src: `demo/index.html?role=wallpaper&id=${idKini()}` });
+  layar.after(demo);
+  tungguSiap();
+}
+const bicara = document.getElementById("bicara"), petunjuk = document.getElementById("petunjuk");
+bicara.addEventListener("click", () => mesin()?.say());
+
+// The same hours as the daily schedule in the app.
+const waktuUntuk = (jam) => (jam < 5 || jam >= 19 ? "malam" : jam < 10 ? "pagi" : jam < 16 ? "siang" : "sore");
+function pilih(waktu) {
+  for (const t of tombol) {
+    const ini = t.dataset.waktu === waktu;
+    t.setAttribute("aria-pressed", ini);
+    if (ini) layar.setAttribute("aria-label", `Rekaman wallpaper ${t.dataset.nama}`);
+  }
+  layar.poster = `media/${waktu}.jpg`;
+  layar.src = `media/${waktu}.mp4`;
+  putar(layar);
+  if (mesin()) { mesin().show(idKini()); tungguSiap(); }
+}
+for (const t of tombol) t.addEventListener("click", () => pilih(t.dataset.waktu));
+jeda.addEventListener("click", () => { diam = !diam; tulisJeda(); loop.forEach(putar); mesin()?.pause(diam); });
+
+const mata = new IntersectionObserver((semua) => {
+  for (const { target, isIntersecting } of semua) { terlihat[isIntersecting ? "add" : "delete"](target); putar(target); if (target === layar) mesin()?.pause(diam || !isIntersecting); }
+});
+loop.forEach((v) => mata.observe(v));
+
+const jam = () => { document.getElementById("jam").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }); };
+jam();
+setInterval(jam, 10000);
+tulisJeda();
+pilih(waktuUntuk(new Date().getHours()));
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && !diam) addEventListener("load", () => setTimeout(pasangDemo, 300));
+</script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+{
+  "version": 4,
+  "gameVersion": "1.73.459696",
+  "lobbies": [
+    {
+      "id": 23000,
+      "prefab": "LobbyAiri",
+      "skeletons": [
+        {
+          "name": "Airi_home",
+          "role": "main",
+          "order": 0,
+          "pageQueues": {
+            "Airi_home.png": 3050,
+            "Airi_home2.png": 2900
+          },
+          "layers": [
+            {
+              "queue": 2900,
+              "order": 0
+            },
+            {
+              "queue": 3050,
+              "order": 7
+            }
+          ],
+          "active": true,
+          "skel": "Airi_home.skel",
+          "atlas": "Airi_home.atlas",
+          "textures": [
+            "Airi_home.png",
+            "Airi_home2.png"
+          ],
+          "animations": [
+            "Dummy",
+            "Idle_01",
+            "LookEnd_01_A",
+            "LookEnd_01_M",
+            "Look_01_M",
+            "PatEnd_01_A",
+            "PatEnd_01_M",
+            "Pat_01_A",
+            "Pat_01_M",
+            "Start_Idle_01",
+            "Talk_01_A",
+            "Talk_01_M",
+            "Talk_02_A",
+            "Talk_02_M",
+            "Talk_03_A",
+            "Talk_03_M",
+            "Talk_04_A",
+            "Talk_04_M",
+            "Talk_05_A",
+            "Talk_05_M"
+          ]
+        }
+      ],
+      "scene": {
+        "camera": {
+          "x": -1366,
+          "y": -62,
+          "width": 2732,
+          "height": 2048
+        },
+        "controller": {
+          "skeleton": "Airi_home",
+          "clips": [
+            {
+              "animation": "Look_01_M",
+              "track": 1,
+              "loop": true,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "LookEnd_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0.2,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "LookEnd_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0.2,
+              "next": null,
+              "sync": [
+                1
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Pat_01_A",
+              "track": 2,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": 0,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Pat_01_M",
+              "track": 1,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                3
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "PatEnd_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0.2,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "PatEnd_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0.2,
+              "next": null,
+              "sync": [
+                5
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Start_Idle_01",
+              "track": 0,
+              "loop": false,
+              "introMix": null,
+              "outroMix": null,
+              "next": 8,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Idle_01",
+              "track": 0,
+              "loop": true,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [
+                9
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_02_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_02_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [
+                11
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_03_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_03_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [
+                13
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_04_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_04_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [
+                15
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_05_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_05_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [
+                17
+              ],
+              "blocksTouch": false
+            }
+          ],
+          "idle": [
+            8
+          ],
+          "randomIdle": []
+        },
+        "touch": [
+          {
+            "name": "BodyTouch",
+            "kind": "body",
+            "area": [
+              {
+                "x": -600.4,
+                "y": -256.9
+              },
+              {
+                "x": 569.5,
+                "y": 10.5
+              },
+              {
+                "x": 324.4,
+                "y": 1082.9
+              },
+              {
+                "x": -845.5,
+                "y": 815.5
+              }
+            ],
+            "bone": null,
+            "origin": null,
+            "min": null,
+            "max": null,
+            "dragSpeed": 0,
+            "releaseSpeed": 0,
+            "triggerDelay": 0,
+            "clip": null,
+            "endClip": null
+          },
+          {
+            "name": "HairPatIK",
+            "kind": "pat",
+            "area": [
+              {
+                "x": -744,
+                "y": 1221
+              },
+              {
+                "x": 6,
+                "y": 1221
+              },
+              {
+                "x": 6,
+                "y": 1701
+              },
+              {
+                "x": -744,
+                "y": 1701
+              }
+            ],
+            "bone": "Touch_Point",
+            "origin": {
+              "x": 122.12,
+              "y": -42.58
+            },
+            "min": {
+              "x": 122.12,
+              "y": -75.31
+            },
+            "max": {
+              "x": 122.12,
+              "y": -17.31
+            },
+            "dragSpeed": 0.21,
+            "releaseSpeed": 0.15,
+            "triggerDelay": 0.1,
+            "clip": 4,
+            "endClip": 6
+          },
+          {
+            "name": "EyeIK",
+            "kind": "look",
+            "area": [
+              {
+                "x": -1750,
+                "y": -238
+              },
+              {
+                "x": 1750,
+                "y": -238
+              },
+              {
+                "x": 1750,
+                "y": 2162
+              },
+              {
+                "x": -1750,
+                "y": 2162
+              }
+            ],
+            "bone": "Touch_Eye",
+            "origin": {
+              "x": 33,
+              "y": -27.24
+            },
+            "min": {
+              "x": -36.43,
+              "y": -78.24
+            },
+            "max": {
+              "x": 98.98,
+              "y": 22.76
+            },
+            "dragSpeed": 0.16,
+            "releaseSpeed": 0.07,
+            "triggerDelay": 0.1,
+            "clip": 0,
+            "endClip": 2
+          }
+        ],
+        "timeline": {
+          "duration": 25.667,
+          "interactiveAt": 18.1,
+          "clips": [
+            {
+              "skeleton": "Airi_home",
+              "track": 0,
+              "animation": "Start_Idle_01",
+              "start": 0,
+              "duration": 19,
+              "clipIn": 0,
+              "loop": false,
+              "mixDuration": 0,
+              "holdAfterEnd": false
+            },
+            {
+              "skeleton": "Airi_home",
+              "track": 0,
+              "animation": "Idle_01",
+              "start": 19,
+              "duration": 6.667,
+              "clipIn": 0,
+              "loop": true,
+              "mixDuration": 0.1,
+              "holdAfterEnd": true
+            }
+          ],
+          "activations": [],
+          "transforms": []
+        },
+        "effects": "effects-23000.json"
+      }
+    }
+  ]
+}

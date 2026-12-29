@@ -1,0 +1,460 @@
+{
+  "version": 4,
+  "gameVersion": "1.75.479435",
+  "lobbies": [
+    {
+      "id": 26002,
+      "prefab": "LobbyJuri",
+      "skeletons": [
+        {
+          "name": "Juri_home",
+          "role": "main",
+          "order": 0,
+          "pageQueues": {
+            "Juri_home.png": 3000,
+            "Juri_home2.png": 2900,
+            "Juri_home3.png": 3005
+          },
+          "layers": [
+            {
+              "queue": 2900,
+              "order": 0
+            },
+            {
+              "queue": 3000,
+              "order": 3
+            },
+            {
+              "queue": 3005,
+              "order": 4
+            }
+          ],
+          "active": true,
+          "skel": "juri_home.skel",
+          "atlas": "Juri_home.atlas",
+          "textures": [
+            "Juri_home.png",
+            "Juri_home2.png",
+            "Juri_home3.png"
+          ],
+          "animations": [
+            "Cloud_00_R",
+            "Dummy",
+            "Idle_01",
+            "LookEnd_01_A",
+            "LookEnd_01_M",
+            "Look_01_M",
+            "PatEnd_01_A",
+            "PatEnd_01_M",
+            "Pat_01_A",
+            "Pat_01_M",
+            "Start_Idle_01",
+            "Talk_01_A",
+            "Talk_01_M",
+            "Talk_02_A",
+            "Talk_02_M",
+            "Talk_03_A",
+            "Talk_03_M",
+            "Talk_04_A",
+            "Talk_04_M",
+            "Talk_05_A",
+            "Talk_05_M"
+          ]
+        }
+      ],
+      "scene": {
+        "camera": {
+          "x": -1366,
+          "y": -62,
+          "width": 2732,
+          "height": 2048
+        },
+        "controller": {
+          "skeleton": "Juri_home",
+          "clips": [
+            {
+              "animation": "Cloud_00_R",
+              "track": 3,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Look_01_M",
+              "track": 1,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "LookEnd_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "LookEnd_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                2
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Pat_01_A",
+              "track": 2,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": 0,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Pat_01_M",
+              "track": 1,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                4
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "PatEnd_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "PatEnd_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                6
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Start_Idle_01",
+              "track": 0,
+              "loop": false,
+              "introMix": null,
+              "outroMix": null,
+              "next": 9,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Idle_01",
+              "track": 0,
+              "loop": true,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                0
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [
+                10
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_02_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_02_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [
+                12
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_03_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_03_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [
+                14
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_04_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_04_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [
+                16
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_05_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_05_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.42,
+              "next": null,
+              "sync": [
+                18
+              ],
+              "blocksTouch": false
+            }
+          ],
+          "idle": [
+            9
+          ],
+          "randomIdle": []
+        },
+        "touch": [
+          {
+            "name": "BodyTouch",
+            "kind": "body",
+            "area": [
+              {
+                "x": -918,
+                "y": 128
+              },
+              {
+                "x": -18,
+                "y": 128
+              },
+              {
+                "x": -18,
+                "y": 1228
+              },
+              {
+                "x": -918,
+                "y": 1228
+              }
+            ],
+            "bone": null,
+            "origin": null,
+            "min": null,
+            "max": null,
+            "dragSpeed": 0,
+            "releaseSpeed": 0,
+            "triggerDelay": 0,
+            "clip": null,
+            "endClip": null
+          },
+          {
+            "name": "HairPatIK",
+            "kind": "pat",
+            "area": [
+              {
+                "x": -814,
+                "y": 1349
+              },
+              {
+                "x": -114,
+                "y": 1349
+              },
+              {
+                "x": -114,
+                "y": 1699
+              },
+              {
+                "x": -814,
+                "y": 1699
+              }
+            ],
+            "bone": "Touch_Point",
+            "origin": {
+              "x": 136.27,
+              "y": -14.08
+            },
+            "min": {
+              "x": 136.26,
+              "y": -47.96
+            },
+            "max": {
+              "x": 136.27,
+              "y": 24.05
+            },
+            "dragSpeed": 0.21,
+            "releaseSpeed": 0.15,
+            "triggerDelay": 0.1,
+            "clip": 5,
+            "endClip": 7
+          },
+          {
+            "name": "EyeIK",
+            "kind": "look",
+            "area": [
+              {
+                "x": -1750,
+                "y": -238
+              },
+              {
+                "x": 1750,
+                "y": -238
+              },
+              {
+                "x": 1750,
+                "y": 2162
+              },
+              {
+                "x": -1750,
+                "y": 2162
+              }
+            ],
+            "bone": "Touch_Eye",
+            "origin": {
+              "x": -0.85,
+              "y": -15.57
+            },
+            "min": {
+              "x": -80.55,
+              "y": -65.6
+            },
+            "max": {
+              "x": 62.21,
+              "y": 60.58
+            },
+            "dragSpeed": 0.16,
+            "releaseSpeed": 0.07,
+            "triggerDelay": 0.1,
+            "clip": 1,
+            "endClip": 3
+          }
+        ],
+        "timeline": {
+          "duration": 22,
+          "interactiveAt": 12.9,
+          "clips": [
+            {
+              "skeleton": "Juri_home",
+              "track": 0,
+              "animation": "Start_Idle_01",
+              "start": 0,
+              "duration": 14,
+              "clipIn": 0,
+              "loop": false,
+              "mixDuration": 0.2,
+              "holdAfterEnd": false
+            },
+            {
+              "skeleton": "Juri_home",
+              "track": 0,
+              "animation": "Idle_01",
+              "start": 14,
+              "duration": 8,
+              "clipIn": 0,
+              "loop": true,
+              "mixDuration": 0.1,
+              "holdAfterEnd": true
+            }
+          ],
+          "activations": [],
+          "transforms": []
+        },
+        "bubbles": {
+          "talk": {
+            "x": -125,
+            "y": 296,
+            "corner": "top-left",
+            "tail": "top-left"
+          },
+          "think": {
+            "x": -155,
+            "y": 296,
+            "corner": "top-left",
+            "tail": "top-left"
+          }
+        },
+        "effects": "effects-26002.json"
+      }
+    }
+  ]
+}

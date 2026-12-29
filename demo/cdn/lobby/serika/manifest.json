@@ -1,0 +1,758 @@
+{
+  "version": 4,
+  "gameVersion": "1.75.479435",
+  "lobbies": [
+    {
+      "id": 13008,
+      "prefab": "LobbySerika",
+      "skeletons": [
+        {
+          "name": "Serika_home",
+          "role": "main",
+          "order": 0,
+          "pageQueues": {
+            "Serika_home.png": 3000,
+            "Serika_home_2.png": 2900,
+            "Serika_home_3.png": 3100
+          },
+          "layers": [
+            {
+              "queue": 2900,
+              "order": 0
+            },
+            {
+              "queue": 3000,
+              "order": 3
+            },
+            {
+              "queue": 3100,
+              "order": 10
+            }
+          ],
+          "active": true,
+          "skel": "Serika_home.skel",
+          "atlas": "Serika_home.atlas",
+          "textures": [
+            "Serika_home.png",
+            "Serika_home_2.png",
+            "Serika_home_3.png"
+          ],
+          "animations": [
+            "Dummy",
+            "Idle_01",
+            "LookEnd_01_A",
+            "LookEnd_01_M",
+            "Look_01_M",
+            "PatEnd_01_A",
+            "PatEnd_01_M",
+            "Pat_01_A",
+            "Pat_01_M",
+            "Start_Idle_01",
+            "Talk_01_A",
+            "Talk_01_M",
+            "Talk_02_A",
+            "Talk_02_M",
+            "Talk_03_A",
+            "Talk_03_M",
+            "Talk_04_A",
+            "Talk_04_M",
+            "Talk_05_A",
+            "Talk_05_M",
+            "Talk_06_A",
+            "Talk_06_M"
+          ]
+        }
+      ],
+      "scene": {
+        "camera": {
+          "x": -1366,
+          "y": -62,
+          "width": 2732,
+          "height": 2048
+        },
+        "controller": {
+          "skeleton": "Serika_home",
+          "clips": [
+            {
+              "animation": "Idle_01",
+              "track": 0,
+              "loop": true,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Look_01_M",
+              "track": 1,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "LookEnd_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "LookEnd_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                2
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Pat_01_A",
+              "track": 2,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": 0,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Pat_01_M",
+              "track": 1,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                4
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "PatEnd_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "PatEnd_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                6
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Start_Idle_01",
+              "track": 0,
+              "loop": false,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                9
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_02_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 1,
+              "outroMix": 1,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_02_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 1,
+              "outroMix": 1,
+              "next": null,
+              "sync": [
+                11
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_03_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_03_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [
+                13
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_04_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_04_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.3,
+              "outroMix": 0.4,
+              "next": null,
+              "sync": [
+                15
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_05_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.4,
+              "outroMix": 1,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_05_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.4,
+              "outroMix": 1,
+              "next": null,
+              "sync": [
+                17
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_06_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0.2,
+              "outroMix": 1,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Talk_06_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0.2,
+              "outroMix": 1,
+              "next": null,
+              "sync": [
+                19
+              ],
+              "blocksTouch": false
+            }
+          ],
+          "idle": [
+            0
+          ],
+          "randomIdle": []
+        },
+        "touch": [
+          {
+            "name": "BodyTouch",
+            "kind": "body",
+            "area": [
+              {
+                "x": -484,
+                "y": -169
+              },
+              {
+                "x": 216,
+                "y": -169
+              },
+              {
+                "x": 216,
+                "y": 1031
+              },
+              {
+                "x": -484,
+                "y": 1031
+              }
+            ],
+            "bone": null,
+            "origin": null,
+            "min": null,
+            "max": null,
+            "dragSpeed": 0,
+            "releaseSpeed": 0,
+            "triggerDelay": 0,
+            "clip": null,
+            "endClip": null
+          },
+          {
+            "name": "EyeIK",
+            "kind": "look",
+            "area": [
+              {
+                "x": -1750,
+                "y": -238
+              },
+              {
+                "x": 1750,
+                "y": -238
+              },
+              {
+                "x": 1750,
+                "y": 2162
+              },
+              {
+                "x": -1750,
+                "y": 2162
+              }
+            ],
+            "bone": "Touch_Eye",
+            "origin": {
+              "x": 11.95,
+              "y": -4.53
+            },
+            "min": {
+              "x": -43.5,
+              "y": -90.52
+            },
+            "max": {
+              "x": 71.07,
+              "y": 77.57
+            },
+            "dragSpeed": 0.16,
+            "releaseSpeed": 0.07,
+            "triggerDelay": 0.1,
+            "clip": 1,
+            "endClip": 3
+          },
+          {
+            "name": "HairPatIK",
+            "kind": "pat",
+            "area": [
+              {
+                "x": -444.5,
+                "y": 1221.8
+              },
+              {
+                "x": -111.7,
+                "y": 1330
+              },
+              {
+                "x": -173.5,
+                "y": 1520.2
+              },
+              {
+                "x": -506.3,
+                "y": 1412
+              }
+            ],
+            "bone": "Touch_Point",
+            "origin": {
+              "x": 171.46,
+              "y": -3.04
+            },
+            "min": {
+              "x": 170.86,
+              "y": -30.45
+            },
+            "max": {
+              "x": 178.24,
+              "y": 19.5
+            },
+            "dragSpeed": 0.21,
+            "releaseSpeed": 0.15,
+            "triggerDelay": 0.1,
+            "clip": 5,
+            "endClip": 7
+          }
+        ],
+        "timeline": {
+          "duration": 14,
+          "interactiveAt": 7,
+          "clips": [
+            {
+              "skeleton": "Serika_home",
+              "track": 0,
+              "animation": "Start_Idle_01",
+              "start": 0,
+              "duration": 9,
+              "clipIn": 0,
+              "loop": false,
+              "mixDuration": 0,
+              "holdAfterEnd": false
+            },
+            {
+              "skeleton": "Serika_home",
+              "track": 0,
+              "animation": "Idle_01",
+              "start": 9,
+              "duration": 5,
+              "clipIn": 0,
+              "loop": true,
+              "mixDuration": 0.1,
+              "holdAfterEnd": true
+            }
+          ],
+          "activations": [],
+          "transforms": []
+        },
+        "effects": "effects-13008.json"
+      }
+    },
+    {
+      "id": 1300801,
+      "prefab": "LobbySerika_multi",
+      "skeletons": [
+        {
+          "name": "LobbySerika_multi",
+          "role": "main",
+          "order": 0,
+          "pageQueues": {
+            "LobbySerika_multi.png": 2900,
+            "LobbySerika_multi2.png": 3100
+          },
+          "layers": [
+            {
+              "queue": 2900,
+              "order": 0
+            },
+            {
+              "queue": 3100,
+              "order": 11
+            }
+          ],
+          "active": true,
+          "skel": "LobbySerika_multi.skel",
+          "atlas": "LobbySerika_multi.atlas",
+          "textures": [
+            "LobbySerika_multi.png",
+            "LobbySerika_multi2.png"
+          ],
+          "animations": [
+            "Dummy",
+            "Idle_01",
+            "LookEnd_01_A",
+            "LookEnd_01_M",
+            "Look_01_M",
+            "PatEnd_01_A",
+            "PatEnd_01_M",
+            "Pat_01_A",
+            "Pat_01_M",
+            "Start_Idle_01"
+          ]
+        }
+      ],
+      "scene": {
+        "camera": {
+          "x": -1366,
+          "y": -62,
+          "width": 2732,
+          "height": 2048
+        },
+        "controller": {
+          "skeleton": "LobbySerika_multi",
+          "clips": [
+            {
+              "animation": "Look_01_M",
+              "track": 1,
+              "loop": true,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "LookEnd_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0.2,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "LookEnd_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0.2,
+              "next": null,
+              "sync": [
+                1
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Pat_01_A",
+              "track": 2,
+              "loop": true,
+              "introMix": 0,
+              "outroMix": 0,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Pat_01_M",
+              "track": 1,
+              "loop": true,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [
+                3
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "PatEnd_01_A",
+              "track": 2,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0.3,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "PatEnd_01_M",
+              "track": 1,
+              "loop": false,
+              "introMix": 0,
+              "outroMix": 0.3,
+              "next": null,
+              "sync": [
+                5
+              ],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Start_Idle_01",
+              "track": 0,
+              "loop": false,
+              "introMix": null,
+              "outroMix": null,
+              "next": 8,
+              "sync": [],
+              "blocksTouch": false
+            },
+            {
+              "animation": "Idle_01",
+              "track": 0,
+              "loop": true,
+              "introMix": null,
+              "outroMix": null,
+              "next": null,
+              "sync": [],
+              "blocksTouch": false
+            }
+          ],
+          "idle": [
+            8
+          ],
+          "randomIdle": []
+        },
+        "touch": [
+          {
+            "name": "EyeIK",
+            "kind": "look",
+            "area": [
+              {
+                "x": -1750,
+                "y": -238
+              },
+              {
+                "x": 1750,
+                "y": -238
+              },
+              {
+                "x": 1750,
+                "y": 2162
+              },
+              {
+                "x": -1750,
+                "y": 2162
+              }
+            ],
+            "bone": "Touch_Eye",
+            "origin": {
+              "x": 389.56,
+              "y": -260.63
+            },
+            "min": {
+              "x": 264.2,
+              "y": -397.54
+            },
+            "max": {
+              "x": 525.33,
+              "y": -203.67
+            },
+            "dragSpeed": 0.16,
+            "releaseSpeed": 0.07,
+            "triggerDelay": 0.1,
+            "clip": 0,
+            "endClip": 2
+          },
+          {
+            "name": "HairPatIK",
+            "kind": "pat",
+            "area": [
+              {
+                "x": 292,
+                "y": 1203
+              },
+              {
+                "x": 892,
+                "y": 1203
+              },
+              {
+                "x": 892,
+                "y": 1603
+              },
+              {
+                "x": 292,
+                "y": 1603
+              }
+            ],
+            "bone": "Touch_Point",
+            "origin": {
+              "x": 521.29,
+              "y": -260.63
+            },
+            "min": {
+              "x": 521.11,
+              "y": -325.8
+            },
+            "max": {
+              "x": 521.29,
+              "y": -214.34
+            },
+            "dragSpeed": 0.21,
+            "releaseSpeed": 0.15,
+            "triggerDelay": 0.1,
+            "clip": 4,
+            "endClip": 6
+          },
+          {
+            "name": "BodyTouch",
+            "kind": "body",
+            "area": [
+              {
+                "x": -5,
+                "y": 957
+              },
+              {
+                "x": 5,
+                "y": 957
+              },
+              {
+                "x": 5,
+                "y": 967
+              },
+              {
+                "x": -5,
+                "y": 967
+              }
+            ],
+            "bone": null,
+            "origin": null,
+            "min": null,
+            "max": null,
+            "dragSpeed": 0,
+            "releaseSpeed": 0,
+            "triggerDelay": 0,
+            "clip": null,
+            "endClip": null
+          }
+        ],
+        "timeline": {
+          "duration": 13.333,
+          "interactiveAt": 6.333,
+          "clips": [
+            {
+              "skeleton": "LobbySerika_multi",
+              "track": 0,
+              "animation": "Start_Idle_01",
+              "start": 0,
+              "duration": 6.667,
+              "clipIn": 0,
+              "loop": false,
+              "mixDuration": 0,
+              "holdAfterEnd": false
+            },
+            {
+              "skeleton": "LobbySerika_multi",
+              "track": 0,
+              "animation": "Idle_01",
+              "start": 6.667,
+              "duration": 6.667,
+              "clipIn": 0,
+              "loop": true,
+              "mixDuration": 0.1,
+              "holdAfterEnd": true
+            }
+          ],
+          "activations": [],
+          "transforms": []
+        },
+        "effects": "effects-1300801.json"
+      }
+    }
+  ]
+}
