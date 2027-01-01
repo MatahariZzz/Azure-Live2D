@@ -294,8 +294,9 @@ function tungguSiap() {
     if (!terlihat.has(layar)) m.pause(true);
   }, 200);
 }
+const JUDUL_DEMO = () => kata("Karakter Live2D yang bisa diajak bicara dan diusap kepalanya", "Live2D character you can talk to and headpat");
 function pasangDemo() {
-  demo = Object.assign(document.createElement("iframe"), { id: "demo", title: kata("Karakter Live2D yang bisa diajak bicara dan diusap kepalanya", "Live2D character you can talk to and headpat"), tabIndex: -1, allow: "autoplay", src: `demo/index.html?role=wallpaper&id=${idKini()}&lang=${bahasa}` });
+  demo = Object.assign(document.createElement("iframe"), { id: "demo", title: JUDUL_DEMO(), tabIndex: -1, allow: "autoplay", src: `demo/index.html?role=wallpaper&id=${idKini()}&lang=${bahasa}` });
   layar.after(demo);
   tungguSiap();
 }
@@ -336,7 +337,12 @@ document.getElementById("bahasa").addEventListener("click", () => {
   jam();
   const kini = tombol.find((t) => t.getAttribute("aria-pressed") === "true");
   layar.setAttribute("aria-label", `${kata("Rekaman wallpaper", "Recording of the wallpaper:")} ${kini.dataset.nama}`);
-  if (demo) { demo.remove(); bicara.hidden = petunjuk.hidden = true; pasangDemo(); }
+  if (demo) {
+    demo.title = JUDUL_DEMO();
+    // The app's own language button, so the character stays on screen. Not loaded yet: start again in the new language.
+    if (mesin()?.ready) demo.contentDocument.querySelector(`#seg-lang [data-val="${bahasa}"]`).click();
+    else { demo.remove(); pasangDemo(); }
+  }
 });
 tulisJeda();
 pilih(waktuUntuk(new Date().getHours()));
