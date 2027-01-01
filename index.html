@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Azure Live2D: wallpaper Blue Archive interaktif untuk Windows</title>
-<meta name="description" content="Wallpaper interaktif gratis untuk Windows 10 dan 11 dengan 285 Live2D Blue Archive. Buatan penggemar, lengkap dengan suara dan subtitle Indonesia.">
+<title data-en="Azure Live2D: interactive Blue Archive wallpaper for Windows">Azure Live2D: wallpaper Blue Archive interaktif untuk Windows</title>
+<meta name="description" content="Wallpaper interaktif gratis untuk Windows 10 dan 11 dengan 285 Live2D Blue Archive. Buatan penggemar, lengkap dengan suara dan subtitle Indonesia." data-en-content="Free interactive wallpaper for Windows 10 and 11 with 285 Blue Archive Live2D. Fan-made, with voices and English subtitles.">
 <meta property="og:title" content="Azure Live2D">
 <meta property="og:description" content="Desktop-mu, ditemani 285 Live2D Blue Archive. Gratis untuk Windows.">
 <meta name="color-scheme" content="light dark">
@@ -44,6 +44,8 @@ a { color: var(--link); text-underline-offset: 3px; }
 .tombol:hover { border-color: var(--text); }
 .tombol.utama { color: var(--on-action); background: var(--action); border-color: var(--action); }
 .tombol.utama:hover { background: #12aadc; }
+.bahasa { min-width: 48px; }
+.pendek { display: none; }
 .baris { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
 .buka { padding: 72px 0 112px; }
@@ -70,7 +72,6 @@ section { padding-bottom: 112px; }
 .duo figure:last-child video { aspect-ratio: 1; }
 figcaption { margin-top: 12px; }
 figcaption b { color: var(--text); }
-#trailer { width: 100%; margin-top: 48px; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
 
 .jadwal { list-style: none; padding: 0; border-top: 4px solid var(--action); }
 .jadwal li { display: grid; grid-template-columns: 130px 260px 1fr; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -110,6 +111,10 @@ footer p + p { margin-top: 12px; }
   h1 { font-size: 36px; line-height: 42px; }
   h2 { font-size: 28px; line-height: 36px; }
   .atas nav { display: none; }
+  .atas .isi { gap: 10px; }
+  .merek { gap: 8px; font-size: 15px; white-space: nowrap; }
+  .panjang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pendek { display: inline; }
   .buka { padding: 40px 0 72px; }
   section { padding-bottom: 72px; }
   .ringan { margin-bottom: 72px; padding: 48px 0; }
@@ -122,139 +127,156 @@ footer p + p { margin-top: 12px; }
   .lain { columns: 1; margin-top: 48px; }
 }
 @media (max-width: 480px) { .atas .tombol { min-height: 44px; padding: 8px 14px; font-size: 15px; } #jeda { margin-left: 0; } }
+@media (max-width: 360px) { .merek { font-size: 0; gap: 0; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<a class="lompat" href="#isi">Langsung ke isi</a>
+<a class="lompat" href="#isi" data-en="Skip to content">Langsung ke isi</a>
 <header class="atas">
   <div class="isi">
     <a class="merek" href="#"><img src="assets/icon.png" alt="">Azure Live2D</a>
-    <nav aria-label="Utama"><a href="#fitur">Fitur</a><a href="#pasang">Cara memasang</a><a href="#tanya">Tanya jawab</a></nav>
-    <a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.2/AzureLive2D_Setup_v1.6.2_x64.exe" download>Unduh</a>
+    <nav aria-label="Utama" data-en-aria-label="Main"><a href="#fitur" data-en="Features">Fitur</a><a href="#pasang" data-en="How to install">Cara memasang</a><a href="#tanya" data-en="FAQ">Tanya jawab</a></nav>
+    <button class="tombol bahasa" type="button" id="bahasa"><span class="panjang"></span><span class="pendek" aria-hidden="true"></span></button>
+    <a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.2/AzureLive2D_Setup_v1.6.2_x64.exe" download data-en="Download">Unduh</a>
   </div>
 </header>
 
 <main id="isi">
   <div class="buka isi">
     <div class="kata">
-      <h1><span class="utuh">Desktop-mu</span>, ditemani 285 Live2D Blue Archive.</h1>
+      <h1 data-en="Your desktop, with 285 Blue Archive Live2D."><span class="utuh">Desktop-mu</span>, ditemani 285 Live2D Blue Archive.</h1>
       <div>
-        <p>Wallpaper interaktif gratis untuk Windows 10 dan 11. Matanya mengikuti kursor, dan ia menjawab saat kamu klik.</p>
-        <div class="baris"><a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.2/AzureLive2D_Setup_v1.6.2_x64.exe" download>Unduh v1.6.2</a><a class="tombol" href="#trailer">Lihat trailernya</a></div>
-        <p class="kecil">Installer 8 MB, untuk Windows 64-bit. Buatan penggemar, bukan produk resmi.</p>
+        <p data-en="Free interactive wallpaper for Windows 10 and 11. Her eyes follow your cursor, and she answers when you click.">Wallpaper interaktif gratis untuk Windows 10 dan 11. Matanya mengikuti kursor, dan ia menjawab saat kamu klik.</p>
+        <div class="baris"><a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.2/AzureLive2D_Setup_v1.6.2_x64.exe" download data-en="Download v1.6.2">Unduh v1.6.2</a></div>
+        <p class="kecil" data-en="8 MB installer for 64-bit Windows. Fan-made, not an official product.">Installer 8 MB, untuk Windows 64-bit. Buatan penggemar, bukan produk resmi.</p>
       </div>
     </div>
     <div class="desktop">
       <div class="layar"><video id="layar" data-loop src="media/pagi.mp4" poster="media/pagi.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Rekaman wallpaper Airi di pagi hari"></video></div>
       <div class="taskbar" aria-hidden="true"><img src="assets/icon.png" alt=""><span id="jam"></span></div>
     </div>
-    <div class="waktu" role="group" aria-label="Ganti suasana wallpaper">
-      <button class="tombol" type="button" data-waktu="pagi" data-id="airi" data-nama="Airi di pagi hari" aria-pressed="true">Pagi</button>
-      <button class="tombol" type="button" data-waktu="siang" data-id="juri" data-nama="Juri di siang hari" aria-pressed="false">Siang</button>
-      <button class="tombol" type="button" data-waktu="sore" data-id="serika" data-nama="Serika di sore hari" aria-pressed="false">Sore</button>
-      <button class="tombol" type="button" data-waktu="malam" data-id="kayoko" data-nama="Kayoko di malam hari" aria-pressed="false">Malam</button>
-      <button class="tombol" type="button" id="bicara" hidden>Ajak bicara</button>
+    <div class="waktu" role="group" aria-label="Ganti suasana wallpaper" data-en-aria-label="Change the mood of the wallpaper">
+      <button class="tombol" type="button" data-waktu="pagi" data-id="airi" data-nama="Airi di pagi hari" data-en-data-nama="Airi in the morning" aria-pressed="true" data-en="Morning">Pagi</button>
+      <button class="tombol" type="button" data-waktu="siang" data-id="juri" data-nama="Juri di siang hari" data-en-data-nama="Juri at noon" aria-pressed="false" data-en="Noon">Siang</button>
+      <button class="tombol" type="button" data-waktu="sore" data-id="serika" data-nama="Serika di sore hari" data-en-data-nama="Serika in the evening" aria-pressed="false" data-en="Evening">Sore</button>
+      <button class="tombol" type="button" data-waktu="malam" data-id="kayoko" data-nama="Kayoko di malam hari" data-en-data-nama="Kayoko at night" aria-pressed="false" data-en="Night">Malam</button>
+      <button class="tombol" type="button" id="bicara" hidden data-en="Talk to her">Ajak bicara</button>
       <button class="tombol" type="button" id="jeda">Jeda gerakan</button>
     </div>
-    <p class="kecil" id="petunjuk" hidden>Ini bukan video. Gerakkan kursor, klik orangnya, atau tahan dan usap kepalanya.</p>
+    <p class="kecil" id="petunjuk" hidden data-en="This is not a video. Move the cursor, click her, or hold and pat her head.">Ini bukan video. Gerakkan kursor, klik orangnya, atau tahan dan usap kepalanya.</p>
   </div>
 
   <section class="isi">
-    <div class="judul"><h2>Usap kepalanya. Ajak ngobrol.</h2><p>Tiap karakter punya reaksi sendiri, lengkap dengan suara dan gerak mulutnya.</p></div>
+    <div class="judul"><h2 data-en="Pat her head. Have a chat.">Usap kepalanya. Ajak ngobrol.</h2><p data-en="Every character reacts in her own way, with her own voice and moving lips.">Tiap karakter punya reaksi sendiri, lengkap dengan suara dan gerak mulutnya.</p></div>
     <div class="duo">
-      <figure><video data-loop src="media/usap.mp4" poster="media/usap.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Shiroko memejamkan mata saat kepalanya diusap"></video><figcaption><b>Tahan dan gerakkan kursor</b> di kepalanya untuk headpat.</figcaption></figure>
-      <figure><video data-loop src="media/bicara.mp4" poster="media/bicara.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Mika berbicara dengan mulut yang bergerak"></video><figcaption><b>Klik untuk bicara.</b> 9.000+ dialog bersuara Jepang, dengan subtitle Indonesia, Inggris, dan Jepang.</figcaption></figure>
+      <figure><video data-loop src="media/usap.mp4" poster="media/usap.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Shiroko memejamkan mata saat kepalanya diusap" data-en-aria-label="Shiroko closes her eyes while her head is patted"></video><figcaption data-en="&lt;b&gt;Hold and move the cursor&lt;/b&gt; on her head for a headpat."><b>Tahan dan gerakkan kursor</b> di kepalanya untuk headpat.</figcaption></figure>
+      <figure><video data-loop src="media/bicara.mp4" poster="media/bicara.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Mika berbicara dengan mulut yang bergerak" data-en-aria-label="Mika talks with moving lips"></video><figcaption data-en="&lt;b&gt;Click to talk.&lt;/b&gt; 9,000+ lines voiced in Japanese, with English, Indonesian and Japanese subtitles."><b>Klik untuk bicara.</b> 9.000+ dialog bersuara Jepang, dengan subtitle Indonesia, Inggris, dan Jepang.</figcaption></figure>
     </div>
-    <video id="trailer" src="media/trailer.mp4" poster="media/trailer.jpg" controls playsinline preload="none" aria-label="Trailer Azure Live2D, 1 menit 12 detik"></video>
   </section>
 
   <section class="isi">
-    <div class="judul"><h2>Pagi cerah, malam tenang.</h2><p>Nyalakan jadwal harian, lalu Azure Live2D memilih karakter yang suasananya cocok dengan jamnya. Setiap hari berbeda, atau kamu tentukan sendiri siapa yang muncul.</p></div>
+    <div class="judul"><h2 data-en="Bright mornings, quiet nights.">Pagi cerah, malam tenang.</h2><p data-en="Turn on the daily schedule, and Azure Live2D picks a character whose scene suits the hour. It changes every day, or you choose who appears.">Nyalakan jadwal harian, lalu Azure Live2D memilih karakter yang suasananya cocok dengan jamnya. Setiap hari berbeda, atau kamu tentukan sendiri siapa yang muncul.</p></div>
     <ul class="jadwal">
         <li>
-          <span class="jam">05.00</span>
-          <div><h3>Pagi</h3><p>cerah dan lembut, 66 karakter</p></div>
+          <span class="jam" data-en="05:00">05.00</span>
+          <div><h3 data-en="Morning">Pagi</h3><p data-en="bright and soft, 66 characters">cerah dan lembut, 66 karakter</p></div>
           <div class="wajah"><img src="media/airi.webp" alt="Airi" width="200" height="226" loading="lazy"><img src="media/hifumi.webp" alt="Hifumi" width="200" height="226" loading="lazy"><img src="media/mari.webp" alt="Mari" width="200" height="226" loading="lazy"><img src="media/koyuki.webp" alt="Koyuki" width="200" height="226" loading="lazy"><img src="media/yukari.webp" alt="Yukari" width="200" height="226" loading="lazy"><img src="media/shiroko.webp" alt="Shiroko" width="200" height="226" loading="lazy"></div>
         </li>
         <li>
-          <span class="jam">10.00</span>
-          <div><h3>Siang</h3><p>terik dan ramai, 82 karakter</p></div>
+          <span class="jam" data-en="10:00">10.00</span>
+          <div><h3 data-en="Noon">Siang</h3><p data-en="sunny and lively, 82 characters">terik dan ramai, 82 karakter</p></div>
           <div class="wajah"><img src="media/juri.webp" alt="Juri" width="200" height="226" loading="lazy"><img src="media/hoshino.webp" alt="Hoshino" width="200" height="226" loading="lazy"><img src="media/tsumugi.webp" alt="Tsumugi" width="200" height="226" loading="lazy"><img src="media/chise_swimsuit.webp" alt="Chise (Swimsuit)" width="200" height="226" loading="lazy"><img src="media/junko.webp" alt="Junko" width="200" height="226" loading="lazy"><img src="media/momiji.webp" alt="Momiji" width="200" height="226" loading="lazy"></div>
         </li>
         <li>
-          <span class="jam">16.00</span>
-          <div><h3>Sore</h3><p>langit mulai jingga, 56 karakter</p></div>
+          <span class="jam" data-en="16:00">16.00</span>
+          <div><h3 data-en="Evening">Sore</h3><p data-en="the sky turns orange, 56 characters">langit mulai jingga, 56 karakter</p></div>
           <div class="wajah"><img src="media/erika.webp" alt="Erika" width="200" height="226" loading="lazy"><img src="media/serika.webp" alt="Serika" width="200" height="226" loading="lazy"><img src="media/subaru.webp" alt="Subaru" width="200" height="226" loading="lazy"><img src="media/kei.webp" alt="Kei" width="200" height="226" loading="lazy"><img src="media/reisa.webp" alt="Reisa" width="200" height="226" loading="lazy"><img src="media/miyu.webp" alt="Miyu" width="200" height="226" loading="lazy"></div>
         </li>
         <li>
-          <span class="jam">19.00</span>
-          <div><h3>Malam</h3><p>gelap dan tenang, 80 karakter</p></div>
+          <span class="jam" data-en="19:00">19.00</span>
+          <div><h3 data-en="Night">Malam</h3><p data-en="dark and calm, 80 characters">gelap dan tenang, 80 karakter</p></div>
           <div class="wajah"><img src="media/kayoko.webp" alt="Kayoko" width="200" height="226" loading="lazy"><img src="media/nodoka.webp" alt="Nodoka" width="200" height="226" loading="lazy"><img src="media/neru.webp" alt="Neru" width="200" height="226" loading="lazy"><img src="media/shigure.webp" alt="Shigure" width="200" height="226" loading="lazy"><img src="media/suzumi.webp" alt="Suzumi" width="200" height="226" loading="lazy"><img src="media/mine.webp" alt="Mine" width="200" height="226" loading="lazy"></div>
         </li>
     </ul>
   </section>
 
   <section class="isi" id="fitur">
-    <div class="judul"><h2>Semuanya diatur dari satu jendela.</h2></div>
+    <div class="judul"><h2 data-en="Everything in one window.">Semuanya diatur dari satu jendela.</h2></div>
     <div class="fitur">
-      <div><h3>Cari siapa saja</h3><p>Saring menurut sekolah, cari namanya, lalu tandai favoritmu. Karakter yang sudah diunduh bisa dipakai tanpa internet.</p></div>
-      <img class="jendela" src="media/galeri.jpg" alt="Galeri karakter dengan pencarian dan saringan sekolah" width="1280" height="760" loading="lazy">
+      <div><h3 data-en="Find anyone">Cari siapa saja</h3><p data-en="Filter by school, search by name, and mark your favorites. Characters you have downloaded work without internet.">Saring menurut sekolah, cari namanya, lalu tandai favoritmu. Karakter yang sudah diunduh bisa dipakai tanpa internet.</p></div>
+      <img class="jendela" src="media/galeri.jpg" data-en-src="media/galeri-en.jpg" alt="Galeri karakter dengan pencarian dan saringan sekolah" data-en-alt="Character gallery with search and school filters" width="1280" height="760" loading="lazy">
     </div>
     <div class="fitur">
-      <img class="jendela" src="media/dialog.jpg" alt="Daftar dialog Airi dengan kolom pencarian dan tombol putar" width="780" height="463" loading="lazy">
-      <div><h3>Putar kalimat favorit</h3><p>Semua dialog tersusun dalam satu daftar. Cari sepotong kalimat, lalu dengarkan lagi.</p></div>
+      <img class="jendela" src="media/dialog.jpg" data-en-src="media/dialog-en.jpg" alt="Daftar dialog Airi dengan kolom pencarian dan tombol putar" data-en-alt="Airi&#x27;s voice lines with a search box and play buttons" width="780" height="463" loading="lazy">
+      <div><h3 data-en="Play your favorite lines">Putar kalimat favorit</h3><p data-en="Every line is in one list. Search for a few words, then listen again.">Semua dialog tersusun dalam satu daftar. Cari sepotong kalimat, lalu dengarkan lagi.</p></div>
     </div>
     <ul class="lain">
-      <li>Alarm dan timer dengan sapaan karakter</li>
-      <li>Karakter berbeda untuk tiap virtual desktop</li>
-      <li>Slideshow dari folder gambar dan video sendiri</li>
-      <li>Jam di wallpaper dan musik lobby dari file sendiri</li>
-      <li>Ucapan ulang tahun, Halloween, Natal, dan Tahun Baru</li>
-      <li>Tampilan Indonesia, Inggris, dan Jepang</li>
+      <li data-en="Alarm and timer with a greeting from your character">Alarm dan timer dengan sapaan karakter</li>
+      <li data-en="A different character for each virtual desktop">Karakter berbeda untuk tiap virtual desktop</li>
+      <li data-en="Slideshow from your own folder of pictures and videos">Slideshow dari folder gambar dan video sendiri</li>
+      <li data-en="Clock on the wallpaper, and lobby music from your own files">Jam di wallpaper dan musik lobby dari file sendiri</li>
+      <li data-en="Wishes for birthdays, Halloween, Christmas and New Year">Ucapan ulang tahun, Halloween, Natal, dan Tahun Baru</li>
+      <li data-en="Interface in English, Indonesian and Japanese">Tampilan Indonesia, Inggris, dan Jepang</li>
     </ul>
   </section>
 
   <div class="ringan">
     <div class="isi">
-      <h2>Berhenti saat kamu tidak melihatnya.</h2>
-      <div><p>Wallpaper dijeda saat kamu membuka game atau aplikasi layar penuh, dan saat layar terkunci. Di laptop, kamu bisa membatasinya ke 30 FPS atau menjedanya selama memakai baterai.</p><p class="muted">Biar jelas dari awal: di PC tempat kami menguji, Azure Live2D memakai sekitar 660 MB memori, dan 900 MB saat jendela pengaturannya terbuka.</p></div>
+      <h2 data-en="It stops when you&#x27;re not looking.">Berhenti saat kamu tidak melihatnya.</h2>
+      <div><p data-en="The wallpaper pauses while you use a full-screen game or app, and while the screen is locked. On a laptop, you can limit it to 30 FPS or pause it on battery power.">Wallpaper dijeda saat kamu membuka game atau aplikasi layar penuh, dan saat layar terkunci. Di laptop, kamu bisa membatasinya ke 30 FPS atau menjedanya selama memakai baterai.</p><p class="muted" data-en="To be clear from the start: on our test PC, Azure Live2D uses about 660 MB of memory, and 900 MB while its settings window is open.">Biar jelas dari awal: di PC tempat kami menguji, Azure Live2D memakai sekitar 660 MB memori, dan 900 MB saat jendela pengaturannya terbuka.</p></div>
     </div>
   </div>
 
   <section class="isi" id="pasang">
-    <div class="judul"><h2>Terpasang dalam tiga langkah.</h2></div>
+    <div class="judul"><h2 data-en="Installed in three steps.">Terpasang dalam tiga langkah.</h2></div>
     <ol class="langkah">
-      <li><h3>Unduh dan buka</h3><p>Jalankan <code>AzureLive2D_Setup_v1.6.2_x64.exe</code>.</p></li>
-      <li><h3>Lewati peringatan</h3><p>Installer ini belum punya tanda tangan digital, jadi Windows bisa memperingatkanmu. Pilih <b>Info selengkapnya</b>, lalu <b>Tetap jalankan</b>.</p></li>
-      <li><h3>Pilih karaktermu</h3><p>Buka <b>Galeri Karakter</b>, lalu klik <b>Pasang Wallpaper</b>.</p></li>
+      <li><h3 data-en="Download and open">Unduh dan buka</h3><p data-en="Run &lt;code&gt;AzureLive2D_Setup_v1.6.2_x64.exe&lt;/code&gt;.">Jalankan <code>AzureLive2D_Setup_v1.6.2_x64.exe</code>.</p></li>
+      <li><h3 data-en="Pass the warning">Lewati peringatan</h3><p data-en="This installer has no digital signature yet, so Windows may warn you. Choose &lt;b&gt;More info&lt;/b&gt;, then &lt;b&gt;Run anyway&lt;/b&gt;.">Installer ini belum punya tanda tangan digital, jadi Windows bisa memperingatkanmu. Pilih <b>Info selengkapnya</b>, lalu <b>Tetap jalankan</b>.</p></li>
+      <li><h3 data-en="Pick your character">Pilih karaktermu</h3><p data-en="Open the &lt;b&gt;Character Gallery&lt;/b&gt;, then click &lt;b&gt;Set Wallpaper&lt;/b&gt;.">Buka <b>Galeri Karakter</b>, lalu klik <b>Pasang Wallpaper</b>.</p></li>
     </ol>
-    <div class="periksa"><p>Ingin memastikan file-nya asli? Cocokkan kode SHA-256 ini:</p><code>0cd5a7470b13849da78ccd7ac845969795b87e3cd157523fa180450b75e31e7e</code></div>
+    <div class="periksa"><p data-en="Want to be sure the file is genuine? Compare this SHA-256 code:">Ingin memastikan file-nya asli? Cocokkan kode SHA-256 ini:</p><code>0cd5a7470b13849da78ccd7ac845969795b87e3cd157523fa180450b75e31e7e</code></div>
   </section>
 
   <section class="isi" id="tanya">
-    <div class="judul"><h2>Tanya jawab</h2></div>
-    <details><summary>Apakah benar-benar gratis?</summary><p>Ya. Tidak ada iklan, langganan, atau pembelian di dalam aplikasi.</p></details>
-    <details><summary>Apakah ini aplikasi resmi Blue Archive?</summary><p>Bukan. Azure Live2D dibuat oleh penggemar dan tidak berafiliasi dengan NEXON atau Yostar.</p></details>
-    <details><summary>Apakah harus selalu terhubung ke internet?</summary><p>Tidak. Nonomi langsung siap tanpa internet. Karakter lain diunduh saat pertama kali dipilih, lalu tersimpan di PC-mu.</p></details>
-    <details><summary>Apakah bisa dipakai di HP atau Mac?</summary><p>Untuk sekarang v1.6.2 hanya tersedia untuk Windows 10 dan 11, 64-bit.</p></details>
-    <details><summary>Bagaimana cara menghapusnya?</summary><p>Lewat <b>Setelan › Aplikasi</b> di Windows. Saat menghapus, kamu bisa memilih apakah unduhan dan pengaturannya ikut dihapus.</p></details>
+    <div class="judul"><h2 data-en="Questions and answers">Tanya jawab</h2></div>
+    <details><summary data-en="Is it really free?">Apakah benar-benar gratis?</summary><p data-en="Yes. There are no ads, subscriptions or in-app purchases.">Ya. Tidak ada iklan, langganan, atau pembelian di dalam aplikasi.</p></details>
+    <details><summary data-en="Is this an official Blue Archive app?">Apakah ini aplikasi resmi Blue Archive?</summary><p data-en="No. Azure Live2D is made by a fan and is not affiliated with NEXON or Yostar.">Bukan. Azure Live2D dibuat oleh penggemar dan tidak berafiliasi dengan NEXON atau Yostar.</p></details>
+    <details><summary data-en="Do I have to stay online?">Apakah harus selalu terhubung ke internet?</summary><p data-en="No. Nonomi is ready without internet. Other characters are downloaded the first time you pick them, then kept on your PC.">Tidak. Nonomi langsung siap tanpa internet. Karakter lain diunduh saat pertama kali dipilih, lalu tersimpan di PC-mu.</p></details>
+    <details><summary data-en="Does it work on a phone or a Mac?">Apakah bisa dipakai di HP atau Mac?</summary><p data-en="For now, v1.6.2 is only available for 64-bit Windows 10 and 11.">Untuk sekarang v1.6.2 hanya tersedia untuk Windows 10 dan 11, 64-bit.</p></details>
+    <details><summary data-en="How do I uninstall it?">Bagaimana cara menghapusnya?</summary><p data-en="In &lt;b&gt;Settings › Apps&lt;/b&gt; in Windows. You can choose whether your downloads and settings are removed too.">Lewat <b>Setelan › Aplikasi</b> di Windows. Saat menghapus, kamu bisa memilih apakah unduhan dan pengaturannya ikut dihapus.</p></details>
   </section>
 </main>
 
 <footer>
   <div class="isi">
-    <div><h2>Siap menemani harimu, Sensei?</h2><a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.2/AzureLive2D_Setup_v1.6.2_x64.exe" download>Unduh v1.6.2 untuk Windows</a></div>
-    <div><p><b>Blue Archive © NEXON Games, NEXON Korea &amp; Yostar.</b></p><p class="muted">Semua karakter, ilustrasi, animasi, dan suara adalah milik mereka. Azure Live2D dibuat oleh penggemar, gratis, dan bukan produk resmi NEXON.</p></div>
+    <div><h2 data-en="Ready for some company, Sensei?">Siap menemani harimu, Sensei?</h2><a class="tombol utama" href="https://github.com/MatahariZzz/Azure-Live2D/releases/download/v1.6.2/AzureLive2D_Setup_v1.6.2_x64.exe" download data-en="Download v1.6.2 for Windows">Unduh v1.6.2 untuk Windows</a></div>
+    <div><p><b>Blue Archive © NEXON Games, NEXON Korea &amp; Yostar.</b></p><p class="muted" data-en="All characters, artwork, animation and voices belong to them. Azure Live2D is fan-made, free, and not an official NEXON product.">Semua karakter, ilustrasi, animasi, dan suara adalah milik mereka. Azure Live2D dibuat oleh penggemar, gratis, dan bukan produk resmi NEXON.</p></div>
   </div>
 </footer>
 
 <script>
+// Indonesian is in the page itself; data-en holds the English text and data-en-<name> the English value of an attribute.
+const teks = [...document.querySelectorAll("[data-en]")].map((e) => ({ e, id: e.innerHTML, en: e.dataset.en }));
+const atribut = ["content", "aria-label", "alt", "src", "data-nama"].flatMap((n) => [...document.querySelectorAll(`[data-en-${n}]`)].map((e) => ({ e, n, id: e.getAttribute(n), en: e.getAttribute(`data-en-${n}`) })));
+const BAHASA = ["id", "en"], tersimpan = () => { try { return localStorage.getItem("bahasa"); } catch { return null; } };
+let bahasa = [new URLSearchParams(location.search).get("lang"), tersimpan()].find((b) => BAHASA.includes(b)) ?? (navigator.languages.some((b) => /^id\b|-ID$/i.test(b)) ? "id" : "en");
+const kata = (id, en) => (bahasa === "en" ? en : id);
+function terjemahkan() {
+  document.documentElement.lang = bahasa;
+  for (const t of teks) if (t.e.innerHTML !== t[bahasa]) t.e.innerHTML = t[bahasa];
+  for (const a of atribut) if (a.e.getAttribute(a.n) !== a[bahasa]) a.e.setAttribute(a.n, a[bahasa]);
+  const tombolBahasa = document.getElementById("bahasa"), [panjang, pendek] = tombolBahasa.children;
+  tombolBahasa.lang = kata("en", "id");
+  panjang.textContent = kata("English", "Bahasa Indonesia");
+  pendek.textContent = kata("EN", "ID");
+}
+terjemahkan();
 const layar = document.getElementById("layar"), jeda = document.getElementById("jeda"), tombol = [...document.querySelectorAll("[data-waktu]")], loop = [...document.querySelectorAll("[data-loop]")];
 let diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const terlihat = new Set();
 const putar = (v) => (!diam && terlihat.has(v) ? v.play().catch(() => {}) : v.pause());
-const tulisJeda = () => { jeda.textContent = diam ? "Putar gerakan" : "Jeda gerakan"; };
+const tulisJeda = () => { jeda.textContent = diam ? kata("Putar gerakan", "Play motion") : kata("Jeda gerakan", "Pause motion"); };
 
 // The app's own engine, where there is a mouse to play with. The video stays until the character is ready, and for good if she never is.
 let demo = null, tunggu = 0;
@@ -273,7 +295,7 @@ function tungguSiap() {
   }, 200);
 }
 function pasangDemo() {
-  demo = Object.assign(document.createElement("iframe"), { id: "demo", title: "Karakter Live2D yang bisa diajak bicara dan diusap kepalanya", tabIndex: -1, allow: "autoplay", src: `demo/index.html?role=wallpaper&id=${idKini()}` });
+  demo = Object.assign(document.createElement("iframe"), { id: "demo", title: kata("Karakter Live2D yang bisa diajak bicara dan diusap kepalanya", "Live2D character you can talk to and headpat"), tabIndex: -1, allow: "autoplay", src: `demo/index.html?role=wallpaper&id=${idKini()}&lang=${bahasa}` });
   layar.after(demo);
   tungguSiap();
 }
@@ -286,7 +308,7 @@ function pilih(waktu) {
   for (const t of tombol) {
     const ini = t.dataset.waktu === waktu;
     t.setAttribute("aria-pressed", ini);
-    if (ini) layar.setAttribute("aria-label", `Rekaman wallpaper ${t.dataset.nama}`);
+    if (ini) layar.setAttribute("aria-label", `${kata("Rekaman wallpaper", "Recording of the wallpaper:")} ${t.dataset.nama}`);
   }
   layar.poster = `media/${waktu}.jpg`;
   layar.src = `media/${waktu}.mp4`;
@@ -301,9 +323,21 @@ const mata = new IntersectionObserver((semua) => {
 });
 loop.forEach((v) => mata.observe(v));
 
-const jam = () => { document.getElementById("jam").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }); };
+const jam = () => { document.getElementById("jam").textContent = new Date().toLocaleTimeString(kata("id-ID", "en-GB"), { hour: "2-digit", minute: "2-digit" }); };
 jam();
 setInterval(jam, 10000);
+document.getElementById("bahasa").addEventListener("click", () => {
+  bahasa = kata("en", "id");
+  try { localStorage.setItem("bahasa", bahasa); } catch { /* private mode: the choice lasts for this visit */ }
+  const url = new URL(location.href);
+  if (url.searchParams.has("lang")) { url.searchParams.set("lang", bahasa); history.replaceState(null, "", url); }
+  terjemahkan();
+  tulisJeda();
+  jam();
+  const kini = tombol.find((t) => t.getAttribute("aria-pressed") === "true");
+  layar.setAttribute("aria-label", `${kata("Rekaman wallpaper", "Recording of the wallpaper:")} ${kini.dataset.nama}`);
+  if (demo) { demo.remove(); bicara.hidden = petunjuk.hidden = true; pasangDemo(); }
+});
 tulisJeda();
 pilih(waktuUntuk(new Date().getHours()));
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !diam) addEventListener("load", () => setTimeout(pasangDemo, 300));

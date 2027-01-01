@@ -651,7 +651,7 @@
   <script src="companion.js"></script>
   <script src="lobby-fx.js"></script>
   <script src="i18n.js"></script>
-  <script>localStorage.setItem('ba_live2d_settings_v1', JSON.stringify({ studentId: new URLSearchParams(location.search).get('id') || 'airi', lang: 'id', skipIntro: true, greetBack: false, autoGreet: false, birthdays: false }));</script>
+  <script>localStorage.setItem('ba_live2d_settings_v1', JSON.stringify({ studentId: new URLSearchParams(location.search).get('id') || 'airi', lang: new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'id', skipIntro: true, greetBack: false, autoGreet: false, birthdays: false }));</script>
   <script src="app.js"></script>
 </body>
 </html>
